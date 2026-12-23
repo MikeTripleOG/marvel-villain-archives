@@ -1364,7 +1364,7 @@
     const nextSlot = activeBgSlot === 'A' ? 'B' : 'A';
     const nextEl = $('bg' + nextSlot);
     const prevEl = $('bg' + activeBgSlot);
-    nextEl.style.backgroundImage = `url("../${url}")`;
+    nextEl.style.backgroundImage = `url("${url}")`;
     nextEl.classList.add('active');
     prevEl.classList.remove('active');
     activeBgSlot = nextSlot;
