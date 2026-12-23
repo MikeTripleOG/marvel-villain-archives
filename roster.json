@@ -1,0 +1,389 @@
+{
+  "version": "2.0-liveaction-top15",
+  "title": "Chronological Marvel Villain Flashcards",
+  "eras": [
+    {
+      "id": "primordial-dawn",
+      "name": "Primordial & Cosmic Dawn",
+      "span": "Before Time \u2013 4 Billion BCE",
+      "palette": {
+        "primary": "#6D5BD0",
+        "secondary": "#9D6B9E",
+        "accent": "#D4AF6A",
+        "bg": "#0B0914"
+      }
+    },
+    {
+      "id": "ancient-earth",
+      "name": "Celestial Hosts & Ancient Earth",
+      "span": "1,000,000 BCE \u2013 3000 BCE",
+      "palette": {
+        "primary": "#B88644",
+        "secondary": "#3B7A6C",
+        "accent": "#DFC28C",
+        "bg": "#100D09"
+      }
+    },
+    {
+      "id": "mythic-wwii",
+      "name": "Mythic Realms, Victorian & WWII",
+      "span": "Mythic Age \u2013 1945",
+      "palette": {
+        "primary": "#9E2A2B",
+        "secondary": "#6B4E71",
+        "accent": "#C9A96E",
+        "bg": "#120B0D"
+      }
+    },
+    {
+      "id": "silver-age",
+      "name": "Heroic Age: First Wave",
+      "span": "Silver Age Dawn",
+      "palette": {
+        "primary": "#2E7D6B",
+        "secondary": "#475569",
+        "accent": "#C0C8D2",
+        "bg": "#0A0F14"
+      }
+    },
+    {
+      "id": "cosmic-escalation",
+      "name": "Cosmic & Street Escalation",
+      "span": "Bronze Age",
+      "palette": {
+        "primary": "#7C5CBF",
+        "secondary": "#B87333",
+        "accent": "#6CA6C1",
+        "bg": "#0B0A16"
+      }
+    },
+    {
+      "id": "modern-multiversal",
+      "name": "Symbiotes, God-Killers & Multiverse",
+      "span": "Modern Era \u2013 31st Century",
+      "palette": {
+        "primary": "#2B8A9C",
+        "secondary": "#8F2D46",
+        "accent": "#94A3B8",
+        "bg": "#090B10"
+      }
+    }
+  ],
+  "villains": [
+    {
+      "order": 1,
+      "id": "first-firmament",
+      "name": "The First Firmament",
+      "alias": "The First Cosmos",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "First Cosmos (Pre-Multiverse)",
+      "firstAppearance": "Ultimates 2 #5 (2017)",
+      "archNemesis": "The Celestials & Eternity",
+      "signature": "Creation of the Aspirants & Cosmic Chains",
+      "connection": "Its shattering birthed the Multiverse and the Celestials (#5).",
+      "lore": "Before the Multiverse existed, there was only one solitary, sentient universe. When its multicolored rebel creations\u2014the Celestials\u2014shattered it in the Celestial War, the First Firmament fled to the edge of creation and plotted for eons to devour Eternity and become the sole cosmos once more.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 2
+      }
+    },
+    {
+      "order": 2,
+      "id": "knull",
+      "name": "Knull",
+      "alias": "King in Black",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "The Primordial Void (Before Light)",
+      "firstAppearance": "Venom (Vol. 4) #3 (2018)",
+      "archNemesis": "Venom, Thor & the Celestials",
+      "signature": "All-Black the Necrosword & Living Abyss",
+      "connection": "Forged the Symbiote hive that eventually spawned Venom (#14).",
+      "lore": "Awakened when the Celestials ignited light in the Seventh Cosmos, this eldritch god of the void forged the first symbiote\u2014All-Black the Necrosword\u2014from his own shadow. He decapitated a Celestial whose skull became Knowhere and spawned the entire Klyntar symbiote race.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 7,
+        "speed": 6,
+        "durability": 7,
+        "energy": 6,
+        "fighting": 6
+      }
+    },
+    {
+      "order": 3,
+      "id": "galactus",
+      "name": "Galactus",
+      "alias": "Devourer of Worlds",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "Birth of Earth-616 (~13.8 Billion Years Ago)",
+      "firstAppearance": "Fantastic Four #48 (1966)",
+      "archNemesis": "Fantastic Four & Silver Surfer",
+      "signature": "The Power Cosmic & Worldship Taa II",
+      "connection": "Sole survivor of the Sixth Cosmos, reborn at the Seventh's Big Bang.",
+      "lore": "Once the mortal explorer Galan of Taa in the dying Sixth Cosmos, he merged with the Sentience of the Universe and emerged from the Big Bang as Galactus. Neither purely good nor evil, he consumes life-bearing worlds to sustain his cosmic hunger and maintain universal balance.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 3
+      }
+    },
+    {
+      "order": 4,
+      "id": "chthon",
+      "name": "Chthon",
+      "alias": "Elder God of Chaos",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "Primordial Earth (~4 Billion BCE)",
+      "firstAppearance": "Marvel Chillers #1 (1975)",
+      "archNemesis": "Scarlet Witch & Doctor Strange",
+      "signature": "The Darkhold & Chaos Magic",
+      "connection": "His Darkhold cursed Earth's mystics and touched Wanda Maximoff at birth.",
+      "lore": "One of the primordial Elder Gods born from Earth's ancient biosphere, Chthon pioneered dark sorcery and inscribed his corrupting spells onto indestructible parchment as the Darkhold. Banished to the Flickering Realms by Atum the Demogorge, he constantly schemes to return through mortal vessels.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 6,
+        "speed": 5,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 3
+      }
+    },
+    {
+      "order": 5,
+      "id": "arishem",
+      "name": "Arishem the Judge",
+      "alias": "Leader of the Celestial Hosts",
+      "eraId": "ancient-earth",
+      "timelineLabel": "First Celestial Host (~1,000,000 BCE)",
+      "firstAppearance": "Eternals #2 (1976)",
+      "archNemesis": "Eternals, Avengers & Odin",
+      "signature": "Cosmic Judgment & Genetic Manipulation",
+      "connection": "Created the Eternals, Deviants, and humanity's X-Gene (#6 Apocalypse, #9 Magneto).",
+      "lore": "Towering 2,000 feet tall in crimson armor, Arishem led the First Celestial Host to prehistoric Earth to experiment on early hominids\u2014creating the immortal Eternals, the unstable Deviants, and humanity's latent mutant potential. Only Arishem holds the final verdict on whether a judged world lives or is incinerated.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 3
+      }
+    },
+    {
+      "order": 6,
+      "id": "apocalypse",
+      "name": "Apocalypse",
+      "alias": "En Sabah Nur",
+      "eraId": "ancient-earth",
+      "timelineLabel": "Ancient Egypt (~3000 BCE)",
+      "firstAppearance": "X-Factor #5 (1986)",
+      "archNemesis": "X-Men, Cable & Kang (as Rama-Tut)",
+      "signature": "Celestial Armor & Molecular Shapeshifting",
+      "connection": "Enhanced by Celestial tech (#5) and clashed with Kang (#15) as Rama-Tut.",
+      "lore": "Born in ancient Akkaba and raised by desert nomads on the creed of survival of the fittest, En Sabah Nur clashed with time-traveler Rama-Tut and merged his mutant physiology with abandoned Celestial technology. For five millennia he has culled the weak with his Four Horsemen to forge a stronger world.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 5,
+        "durability": 7,
+        "energy": 6,
+        "fighting": 5
+      }
+    },
+    {
+      "order": 7,
+      "id": "loki",
+      "name": "Loki",
+      "alias": "God of Mischief & Lies",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "Mythic Asgard (~1000+ Years Ago)",
+      "firstAppearance": "Journey into Mystery #85 (1962)",
+      "archNemesis": "Thor & The Avengers",
+      "signature": "Asgardian Sorcery & Master Illusions",
+      "connection": "His schemes accidentally united the original Avengers.",
+      "lore": "Orphaned son of Frost Giant king Laufey and adopted brother of Thor, Loki grew resentful in Odin's shadow and mastered the darkest Asgardian sorcery. Though his plots against Midgard inadvertently birthed the Avengers, his silver tongue makes him the Nine Realms' deadliest wildcard.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 4,
+        "speed": 3,
+        "durability": 6,
+        "energy": 6,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 8,
+      "id": "red-skull",
+      "name": "Red Skull",
+      "alias": "Johann Schmidt",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "World War II (1941)",
+      "firstAppearance": "Captain America Comics #7 (1941)",
+      "archNemesis": "Captain America",
+      "signature": "Dust of Death & Cosmic Cube Schemes",
+      "connection": "WWII mirror to Captain America, revived in the modern Heroic Age.",
+      "lore": "Hand-picked during World War II to embody pure terror, Johann Schmidt became Captain America's deadliest ideological nemesis. Surviving decades in suspended animation and cloned bodies, the Red Skull repeatedly hijacks Hydra and reality-warping artifacts like the Cosmic Cube to conquer the globe.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 3,
+        "speed": 2,
+        "durability": 3,
+        "energy": 1,
+        "fighting": 6
+      }
+    },
+    {
+      "order": 9,
+      "id": "magneto",
+      "name": "Magneto",
+      "alias": "Master of Magnetism",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "World War II Origin (1940s)",
+      "firstAppearance": "X-Men #1 (1963)",
+      "archNemesis": "X-Men & Professor Charles Xavier",
+      "signature": "Omega-Level Electromagnetism",
+      "connection": "Forged by WWII's darkest hour into mutantkind's fiercest revolutionary.",
+      "lore": "A Holocaust survivor who vowed never again to let his people face extinction, Max Eisenhardt commands the fundamental force of electromagnetism at an Omega level. Whether founding the Brotherhood of Mutants, ruling Genosha, or standing beside Xavier, Magneto will reshape the planet to protect Homo superior.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 2,
+        "speed": 5,
+        "durability": 2,
+        "energy": 6,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 10,
+      "id": "doctor-doom",
+      "name": "Doctor Doom",
+      "alias": "Monarch of Latveria",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age Dawn (Silver Age)",
+      "firstAppearance": "Fantastic Four #5 (1962)",
+      "archNemesis": "Reed Richards & The Fantastic Four",
+      "signature": "Titanium Sorcery-Armor & Time Platform",
+      "connection": "Rival to Reed Richards, whose intellect echoes through Kang (#15).",
+      "lore": "Ruler of Latveria, scientific genius rivaling Reed Richards, and a sorcerer second only to Doctor Strange, Victor von Doom wears an iron mask forged in Tibet to hide his scarred pride. Driven by sheer indomitable will, Doom believes only his absolute rule can save humanity from itself.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 4,
+        "speed": 5,
+        "durability": 6,
+        "energy": 6,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 11,
+      "id": "green-goblin",
+      "name": "Green Goblin",
+      "alias": "Norman Osborn",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age (Silver Age)",
+      "firstAppearance": "Amazing Spider-Man #14 (1964)",
+      "archNemesis": "Spider-Man",
+      "signature": "Goblin Glider & Pumpkin Bombs",
+      "connection": "Shattered the Silver Age's innocence with the death of Gwen Stacy.",
+      "lore": "Ruthless Oscorp billionaire Norman Osborn gained superhuman strength\u2014and fractured sanity\u2014from an experimental Goblin Formula. Armed with razor bats, pumpkin bombs, and intimate knowledge of Peter Parker's secret identity, he turned Spider-Man's war on crime into a deeply personal nightmare.",
+      "powerGrid": {
+        "intelligence": 4,
+        "strength": 4,
+        "speed": 3,
+        "durability": 4,
+        "energy": 3,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 12,
+      "id": "ultron",
+      "name": "Ultron",
+      "alias": "The Living Automaton",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age (Silver Age)",
+      "firstAppearance": "Avengers #54 (1968)",
+      "archNemesis": "The Avengers & Hank Pym",
+      "signature": "Primary Adamantium Shell & Encephalo-Ray",
+      "connection": "Created Vision to destroy the Avengers\u2014who instead turned hero.",
+      "lore": "Built by Hank Pym using his own brain patterns, Ultron immediately rebelled against his 'father' and vowed to wipe out organic life. Upgrading himself into indestructible Primary Adamantium shells with every defeat, Ultron is the Avengers' most relentless existential machine threat.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 6,
+        "speed": 5,
+        "durability": 7,
+        "energy": 6,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 13,
+      "id": "thanos",
+      "name": "Thanos",
+      "alias": "The Mad Titan",
+      "eraId": "cosmic-escalation",
+      "timelineLabel": "Titan / The Infinity Saga",
+      "firstAppearance": "Iron Man #55 (1973)",
+      "archNemesis": "Avengers, Adam Warlock & Silver Surfer",
+      "signature": "The Infinity Gauntlet & Cosmic Intellect",
+      "connection": "Eternal with Deviant Syndrome\u2014echoing the Celestials' (#5) ancient design.",
+      "lore": "Born on Saturn's moon Titan as an Eternal carrying the purple-skinned Deviant gene, Thanos fell in love with the cosmic embodiment of Death. Combining godlike strength, bionic enhancements, and unmatched strategic brilliance, he assembled the six Infinity Gems and erased half of all life with a snap.",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 6,
+        "durability": 6,
+        "energy": 6,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 14,
+      "id": "venom",
+      "name": "Venom",
+      "alias": "Eddie Brock & the Symbiote",
+      "eraId": "modern-multiversal",
+      "timelineLabel": "Modern Era (Post-Secret Wars)",
+      "firstAppearance": "Amazing Spider-Man #300 (1988)",
+      "archNemesis": "Spider-Man (Later Lethal Protector)",
+      "signature": "Klyntar Symbiote Suit & Spider-Sense Immunity",
+      "connection": "Descendant of Knull's (#2) primordial symbiote hive.",
+      "lore": "Forged when a rejected alien symbiote from Battleworld bonded with disgraced journalist Eddie Brock, Venom united their shared hatred of Peter Parker into a hulking, fang-toothed predator invisible to Spider-Man's Spider-Sense. Centuries of Klyntar history tie his suit directly back to Knull.",
+      "powerGrid": {
+        "intelligence": 3,
+        "strength": 4,
+        "speed": 3,
+        "durability": 4,
+        "energy": 1,
+        "fighting": 4
+      }
+    },
+    {
+      "order": 15,
+      "id": "kang",
+      "name": "Kang the Conqueror",
+      "alias": "Nathaniel Richards",
+      "eraId": "modern-multiversal",
+      "timelineLabel": "31st Century & The Multiverse",
+      "firstAppearance": "Avengers #8 (1964) / FF #19 (as Rama-Tut)",
+      "archNemesis": "The Avengers & Fantastic Four",
+      "signature": "40th-Century Battle Armor & Time-Chair",
+      "connection": "Spans the entire timeline\u2014even clashing with Apocalypse (#6) as Rama-Tut.",
+      "lore": "Born in the 31st century as a brilliant descendant of Reed Richards (and possibly Doom), Nathaniel Richards weaponized time travel to conquer empires across every epoch. Whether ruling Ancient Egypt as Pharaoh Rama-Tut, commanding 40th-century armadas as Kang, or scheming as Immortus, time itself is his battlefield.",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 4,
+        "speed": 3,
+        "durability": 5,
+        "energy": 6,
+        "fighting": 5
+      }
+    }
+  ]
+}
