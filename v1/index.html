@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Chronological Marvel Villain Flashcards</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230B0914%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22serif%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23D4AF6A%22>MV</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --era-primary: #6D5BD0;
+    --era-secondary: #9D6B9E;
+    --era-accent: #D4AF6A;
+    --era-bg: #0B0914;
+    --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    --glass-bg: rgba(12, 14, 20, 0.72);
+    --glass-strong: rgba(10, 12, 18, 0.88);
+    --hairline: rgba(255, 255, 255, 0.13);
+    --hairline-bright: rgba(255, 255, 255, 0.28);
+    --text-primary: #F3F5F8;
+    --text-muted: rgba(235, 240, 248, 0.68);
+    --text-dim: rgba(235, 240, 248, 0.44);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--era-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.85s var(--ease-cinematic);
+  }
+
+  /* Full-bleed atmospheric backdrop */
+  .backdrop-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .backdrop-img {
+    position: absolute;
+    inset: -6%;
+    background-size: cover;
+    background-position: center 22%;
+    filter: blur(42px) saturate(0.85) brightness(0.32);
+    transform: scale(1.08);
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-cinematic);
+  }
+  .backdrop-img.active { opacity: 1; }
+  .backdrop-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 75% 65% at 50% 38%, color-mix(in srgb, var(--era-primary) 22%, transparent) 0%, transparent 70%),
+      radial-gradient(ellipse 90% 80% at 50% 50%, rgba(6, 7, 12, 0.25) 0%, rgba(5, 6, 10, 0.88) 100%);
+    transition: background 0.9s var(--ease-cinematic);
+  }
+
+  /* App shell */
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Top Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: linear-gradient(180deg, rgba(7, 9, 14, 0.82) 0%, rgba(7, 9, 14, 0.35) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--hairline);
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 65%, transparent);
+    background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+    display: grid;
+    place-items: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--era-accent);
+    letter-spacing: 0.06em;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+  .brand-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    background: rgba(14, 17, 24, 0.72);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+  }
+  .mode-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-cinematic);
+  }
+  .mode-tab:hover { color: var(--text-primary); }
+  .mode-tab.active {
+    color: var(--text-primary);
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border-color: color-mix(in srgb, var(--era-accent) 55%, rgba(255,255,255,0.2));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--era-primary) 28%, transparent);
+  }
+
+  /* Audio & Mastery Controls */
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline);
+    background: rgba(16, 19, 27, 0.7);
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinematic);
+  }
+  .pill-btn:hover {
+    border-color: var(--hairline-bright);
+    color: var(--text-primary);
+  }
+  .pill-btn.active {
+    color: var(--era-accent);
+    border-color: color-mix(in srgb, var(--era-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--era-accent) 10%, rgba(16, 19, 27, 0.8));
+  }
+  .vol-slider {
+    width: 64px;
+    accent-color: var(--era-accent);
+    cursor: pointer;
+  }
+  .mastery-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline);
+    background: rgba(12, 15, 22, 0.65);
+  }
+  .mastery-pill strong { color: var(--era-accent); font-weight: 600; }
+
+  /* Main Stage */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px 14px;
+    position: relative;
+  }
+
+  .view-panel {
+    width: 100%;
+    max-width: 1160px;
+    display: none;
+  }
+  .view-panel.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Timeline Browse Stage */
+  .browse-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .nav-arrow {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    background: rgba(12, 15, 22, 0.72);
+    backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.3s var(--ease-cinematic);
+  }
+  .nav-arrow:hover {
+    border-color: var(--era-accent);
+    background: rgba(24, 28, 38, 0.9);
+    transform: scale(1.06);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--era-primary) 35%, transparent);
+  }
+  .nav-arrow:active { transform: scale(0.96); }
+
+  /* 3D Flashcard Scene */
+  .card-scene {
+    width: min(410px, 86vw);
+    aspect-ratio: 3 / 4;
+    max-height: min(590px, 66dvh);
+    perspective: 1600px;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.74s var(--ease-cinematic);
+    will-change: transform;
+  }
+  .card-3d.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 42%, rgba(255,255,255,0.18));
+    box-shadow:
+      0 28px 65px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(0, 0, 0, 0.75) inset,
+      0 0 40px color-mix(in srgb, var(--era-primary) 18%, transparent);
+    background: #0A0C12;
+  }
+
+  /* Specular metallic sheen overlay */
+  .card-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      circle 260px at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.14) 0%,
+      color-mix(in srgb, var(--era-accent) 8%, transparent) 38%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+  }
+  .card-scene:hover .card-sheen { opacity: 1; }
+
+  /* Card Front (Doom beveled obsidian-glass frame) */
+  .card-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .portrait-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    transition: transform 0.8s var(--ease-cinematic), opacity 0.45s ease;
+  }
+  .card-scene:hover .portrait-img {
+    transform: scale(1.028);
+  }
+  .front-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(180deg, rgba(6, 8, 13, 0.76) 0%, rgba(6, 8, 13, 0.12) 24%, rgba(6, 8, 13, 0.04) 55%, rgba(6, 8, 13, 0.88) 84%, rgba(5, 7, 11, 0.97) 100%);
+    pointer-events: none;
+  }
+  .bevel-frame {
+    position: absolute;
+    inset: 8px;
+    z-index: 3;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+  }
+
+  .front-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 16px 18px 0;
+  }
+  .era-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 3px;
+    background: rgba(8, 10, 16, 0.68);
+    backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--era-accent) 48%, rgba(255,255,255,0.16));
+    color: var(--era-accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 72%;
+  }
+  .card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: rgba(8, 10, 16, 0.72);
+    border: 1px solid var(--hairline);
+  }
+
+  .front-bottom {
+    position: relative;
+    z-index: 4;
+    padding: 14px 18px 16px;
+    background: linear-gradient(180deg, rgba(8, 10, 16, 0.12) 0%, rgba(8, 10, 16, 0.84) 36%, rgba(7, 9, 14, 0.94) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .front-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--era-accent);
+    margin-bottom: 4px;
+    opacity: 0.92;
+  }
+  .front-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(21px, 3.2vw, 26px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.12;
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  }
+  .front-alias {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .front-actions {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .narration-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 55%, rgba(255,255,255,0.2));
+    background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinematic);
+  }
+  .narration-btn:hover {
+    background: color-mix(in srgb, var(--era-accent) 18%, rgba(255,255,255,0.08));
+    border-color: var(--era-accent);
+  }
+  .narration-btn.playing {
+    color: var(--era-accent);
+    border-color: var(--era-accent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--era-accent) 32%, transparent);
+  }
+  .flip-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* Card Back (Ultron brushed-titanium dossier) */
+  .card-back {
+    transform: rotateY(180deg);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+      linear-gradient(155deg, rgba(20, 24, 34, 0.96) 0%, rgba(10, 12, 18, 0.98) 55%, rgba(14, 17, 25, 0.96) 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.18) transparent;
+  }
+  .back-top-rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--era-accent), var(--era-primary), transparent);
+  }
+  .back-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .back-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--era-accent);
+  }
+  .back-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+  .back-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  /* Official 1-7 Power Grid */
+  .power-section {
+    margin-top: 8px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .power-total {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--era-accent);
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 104px 1fr 26px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .stat-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .stat-pips {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .pip {
+    height: 7px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transform: scaleX(0.35);
+    opacity: 0.35;
+    transition: transform 0.42s var(--ease-cinematic), opacity 0.42s var(--ease-cinematic), background 0.42s ease;
+  }
+  .pip.filled {
+    background: linear-gradient(90deg, var(--era-primary), var(--era-accent));
+    border-color: color-mix(in srgb, var(--era-accent) 65%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--era-primary) 45%, transparent);
+  }
+  .card-3d.is-flipped .pip,
+  .compare-card .pip,
+  .quiz-card .pip {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--text-primary);
+  }
+
+  /* Lore block */
+  .lore-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: rgba(6, 8, 13, 0.62);
+    border: 1px solid var(--hairline);
+    border-left: 2px solid var(--era-accent);
+  }
+  .lore-text {
+    font-size: 11.7px;
+    line-height: 1.42;
+    color: rgba(240, 244, 250, 0.88);
+  }
+
+  /* Metadata Footer */
+  .meta-grid {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .meta-cell {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .meta-cell.full { grid-column: 1 / -1; }
+  .meta-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+  .meta-v {
+    font-size: 11.2px;
+    line-height: 1.38;
+    color: var(--text-primary);
+  }
+
+  .conn-link {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    margin: 0 1px;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 60%, transparent);
+    background: color-mix(in srgb, var(--era-accent) 16%, rgba(0,0,0,0.4));
+    color: var(--era-accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .conn-link:hover {
+    background: var(--era-accent);
+    color: #090B10;
+  }
+
+  /* Bottom 6-Era Frosted-Glass Thumbnail Timeline Scrubber */
+  .timeline-dock {
+    padding: 10px 20px 14px;
+    background: linear-gradient(0deg, rgba(6, 8, 13, 0.92) 0%, rgba(6, 8, 13, 0.68) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--hairline);
+  }
+  .timeline-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .era-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .era-pill {
+    appearance: none;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background: rgba(16, 19, 28, 0.56);
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s var(--ease-cinematic);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .era-pill:hover {
+    border-color: var(--hairline-bright);
+    background: rgba(24, 28, 40, 0.72);
+  }
+  .era-pill.active {
+    border-color: color-mix(in srgb, var(--pill-accent, var(--era-accent)) 75%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--pill-primary, var(--era-primary)) 24%, rgba(16, 19, 28, 0.88)), rgba(12, 14, 22, 0.9));
+    color: var(--text-primary);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--pill-primary, var(--era-primary)) 24%, transparent);
+  }
+  .era-pill-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .era-pill-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .era-pill-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .era-thumbs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .era-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 1px solid rgba(255,255,255,0.16);
+    opacity: 0.52;
+    transition: all 0.25s var(--ease-cinematic);
+  }
+  .era-thumb:hover { opacity: 0.9; transform: translateY(-1px); }
+  .era-thumb.current {
+    opacity: 1;
+    border-color: var(--era-accent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--era-accent) 55%, transparent);
+    transform: scale(1.12);
+  }
+  .era-progress-track {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .era-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--pill-accent, var(--era-accent));
+    transition: width 0.45s var(--ease-cinematic);
+  }
+
+  /* Quiz Mode */
+  .quiz-wrap {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .quiz-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .quiz-card {
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(18px);
+    border: 1px solid color-mix(in srgb, var(--era-accent) 36%, var(--hairline));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  }
+  .quiz-prompt {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .quiz-options {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .quiz-opt {
+    appearance: none;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinematic);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--era-accent);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .quiz-opt.correct {
+    border-color: #34D399;
+    background: rgba(16, 185, 129, 0.18);
+  }
+  .quiz-opt.wrong {
+    border-color: #F87171;
+    background: rgba(239, 68, 68, 0.18);
+  }
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .order-item {
+    appearance: none;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background: rgba(16, 19, 28, 0.72);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s var(--ease-cinematic);
+  }
+  .order-item img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 170px;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 6px;
+  }
+  .order-item.picked {
+    border-color: var(--era-accent);
+    background: color-mix(in srgb, var(--era-accent) 14%, rgba(16, 19, 28, 0.9));
+  }
+  .quiz-feedback {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    min-height: 36px;
+  }
+
+  /* Power Grid Compare Mode */
+  .compare-wrap {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .compare-selectors {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .compare-select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline-bright);
+    background: rgba(12, 15, 22, 0.88);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .vs-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--era-accent);
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .compare-card {
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .compare-card.winner {
+    border-color: var(--era-accent);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--era-accent) 20%, transparent);
+  }
+  .compare-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .compare-avatar {
+    width: 58px;
+    height: 76px;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 1px solid var(--hairline-bright);
+  }
+  .stat-row.win .stat-val { color: #34D399; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .era-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+    }
+    .era-pill {
+      min-width: 175px;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+    .browse-stage { gap: 10px; }
+    .nav-arrow { width: 38px; height: 38px; }
+  }
+  @media (max-width: 640px) {
+    .top-bar { padding: 10px 14px; }
+    .brand-sub { display: none; }
+    .nav-arrow { display: none; }
+    .card-scene { width: min(370px, 92vw); max-height: 62dvh; }
+    .compare-grid, .quiz-options, .order-grid { grid-template-columns: 1fr; }
+    .compare-selectors { grid-template-columns: 1fr; }
+    .vs-badge { text-align: center; }
+    .vol-slider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop-layer" aria-hidden="true">
+  <div id="bgA" class="backdrop-img active"></div>
+  <div id="bgB" class="backdrop-img"></div>
+  <div class="backdrop-vignette"></div>
+</div>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">MV</div>
+      <div>
+        <div class="brand-title">Marvel Villain Archives</div>
+        <div class="brand-sub">Chronological Dossier · Top 15</div>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="App Modes">
+      <button class="mode-tab active" data-mode="browse" role="tab" aria-selected="true">Timeline</button>
+      <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">Quiz</button>
+      <button class="mode-tab" data-mode="compare" role="tab" aria-selected="false">Compare</button>
+    </nav>
+
+    <div class="top-controls">
+      <button id="ambientBtn" class="pill-btn" title="Toggle Era Ambient Music (M)">
+        <span id="ambientIcon">🔇</span> <span>Ambient</span>
+      </button>
+      <input id="volSlider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Ambient volume" />
+      <button id="stingerBtn" class="pill-btn active" title="Auto-play Villain Name Stingers on Card Display">
+        <span>Stingers: ON</span>
+      </button>
+      <div class="mastery-pill" title="Studied villains">
+        <strong id="studiedCount">0</strong> / 15
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- MODE 1: TIMELINE BROWSE -->
+    <section id="view-browse" class="view-panel active">
+      <div class="browse-stage">
+        <button id="prevBtn" class="nav-arrow" aria-label="Previous villain" title="Previous (Left Arrow)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div id="cardScene" class="card-scene" tabindex="0" role="button" aria-label="Flip villain flashcard">
+          <div id="card3d" class="card-3d">
+            <!-- FRONT -->
+            <div class="card-face card-front">
+              <img id="frontPortrait" class="portrait-img" alt="" />
+              <div class="front-gradient"></div>
+              <div class="bevel-frame"></div>
+              <div class="card-sheen"></div>
+
+              <div class="front-top">
+                <div id="frontEraBadge" class="era-tag"></div>
+                <div id="frontNum" class="card-num">01 / 15</div>
+              </div>
+
+              <div class="front-bottom">
+                <div id="frontTime" class="front-time"></div>
+                <h1 id="frontName" class="front-name"></h1>
+                <div id="frontAlias" class="front-alias"></div>
+                <div class="front-actions">
+                  <button id="frontNarrateBtn" class="narration-btn" type="button">
+                    <span class="n-icon">▶</span> <span class="n-label">Play Narration</span>
+                  </button>
+                  <span class="flip-hint">Tap / Space to Flip</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back">
+              <div class="back-top-rule"></div>
+              <div class="back-header">
+                <div>
+                  <div id="backKicker" class="back-kicker"></div>
+                  <div id="backName" class="back-title"></div>
+                  <div id="backAlias" class="back-sub"></div>
+                </div>
+                <button id="backNarrateBtn" class="narration-btn" type="button">
+                  <span class="n-icon">▶</span> <span class="n-label">Narrate</span>
+                </button>
+              </div>
+
+              <div class="power-section">
+                <div class="section-head">
+                  <span class="section-label">Official Marvel Power Grid (1–7)</span>
+                  <span id="backTotal" class="power-total"></span>
+                </div>
+                <div id="backStats"></div>
+              </div>
+
+              <div class="lore-box">
+                <p id="backLore" class="lore-text"></p>
+              </div>
+
+              <div class="meta-grid">
+                <div class="meta-cell">
+                  <div class="meta-k">First Appearance</div>
+                  <div id="backDebut" class="meta-v"></div>
+                </div>
+                <div class="meta-cell">
+                  <div class="meta-k">Arch-Nemesis</div>
+                  <div id="backNemesis" class="meta-v"></div>
+                </div>
+                <div class="meta-cell full">
+                  <div class="meta-k">Signature Power / Artifact</div>
+                  <div id="backSignature" class="meta-v"></div>
+                </div>
+                <div class="meta-cell full">
+                  <div class="meta-k">Timeline Connection</div>
+                  <div id="backConnection" class="meta-v"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="nextBtn" class="nav-arrow" aria-label="Next villain" title="Next (Right Arrow)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- MODE 2: QUIZ -->
+    <section id="view-quiz" class="view-panel">
+      <div class="quiz-wrap">
+        <div class="quiz-bar">
+          <div class="sub-tabs">
+            <button id="qModeIdentify" class="pill-btn active">Identify Villain</button>
+            <button id="qModeOrder" class="pill-btn">Order Timeline</button>
+          </div>
+          <div class="mastery-pill">
+            Score: <strong id="quizScore">0</strong> · Streak: <strong id="quizStreak">0</strong>
+          </div>
+        </div>
+        <div id="quizContainer" class="quiz-card"></div>
+      </div>
+    </section>
+
+    <!-- MODE 3: COMPARE -->
+    <section id="view-compare" class="view-panel">
+      <div class="compare-wrap">
+        <div class="compare-selectors">
+          <select id="cmpA" class="compare-select" aria-label="Select first villain"></select>
+          <div class="vs-badge">VS</div>
+          <select id="cmpB" class="compare-select" aria-label="Select second villain"></select>
+        </div>
+        <div id="compareGrid" class="compare-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6-ERA TIMELINE SCRUBBER -->
+  <footer class="timeline-dock">
+    <div class="timeline-inner">
+      <div id="eraGrid" class="era-grid" role="navigation" aria-label="Six Era Chronological Scrubber"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const STAT_KEYS = [
+    ['intelligence', 'Intelligence'],
+    ['strength', 'Strength'],
+    ['speed', 'Speed'],
+    ['durability', 'Durability'],
+    ['energy', 'Energy'],
+    ['fighting', 'Fighting']
+  ];
+
+  // Era harmonic centers (Hz) for subtle cinematic ambient pad
+  const ERA_SHORT_LABELS = {
+    'primordial-dawn': 'Primordial Dawn',
+    'ancient-earth': 'Ancient Earth',
+    'mythic-wwii': 'Mythic & WWII',
+    'silver-age': 'Heroic Age',
+    'cosmic-escalation': 'Cosmic Escalation',
+    'modern-multiversal': 'Modern & Multiverse'
+  };
+
+  const ERA_FREQS = {
+    'primordial-dawn': [55.0, 82.41, 110.0],     // A1 deep cosmic fifth
+    'ancient-earth': [61.74, 92.50, 123.47],     // B1 desert monolith drone
+    'mythic-wwii': [58.27, 87.31, 116.54],       // Bb1 solemn brass-low
+    'silver-age': [65.41, 98.00, 130.81],        // C2 Latverian moody chord
+    'cosmic-escalation': [51.91, 77.78, 103.83], // Ab1 Titan dread
+    'modern-multiversal': [69.30, 103.83, 138.59]// Db2 relativistic shimmer
+  };
+
+  let roster = null;
+  let eraMap = new Map();
+  let eraVillains = new Map();
+  let currentIndex = 0;
+  let isFlipped = false;
+  let currentMode = 'browse';
+  let activeBgSlot = 'A';
+  let studied = new Set(JSON.parse(localStorage.getItem('mv_studied_v1') || '[]'));
+
+  // Audio state
+  let audioCtx = null;
+  let masterGain = null;
+  let duckGain = null;
+  let filterNode = null;
+  let oscs = [];
+  let ambientOn = false;
+  let ambientVolume = 0.35;
+  let stingersOn = true;
+  let userGestureUnlocked = false;
+  let stingerTimer = null;
+  const sharedAudio = new Audio();
+  sharedAudio.preload = 'auto';
+  let activePlayKind = null; // 'stinger' | 'narration' | null
+
+  // Quiz state
+  let quizSubMode = 'identify';
+  let quizScore = 0;
+  let quizStreak = 0;
+  let orderPicks = [];
+  let orderSet = [];
+
+  const $ = id => document.getElementById(id);
+
+  /* ---------- AUDIO ENGINE ---------- */
+  function unlockAudio() {
+    userGestureUnlocked = true;
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function ensureAmbientGraph() {
+    if (audioCtx) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    audioCtx = new Ctx();
+    masterGain = audioCtx.createGain();
+    duckGain = audioCtx.createGain();
+    filterNode = audioCtx.createBiquadFilter();
+    filterNode.type = 'lowpass';
+    filterNode.frequency.value = 340;
+    filterNode.Q.value = 0.9;
+
+    masterGain.gain.value = 0.0001;
+    duckGain.gain.value = 1.0;
+
+    filterNode.connect(duckGain);
+    duckGain.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
+
+    const types = ['sine', 'triangle', 'sine'];
+    const gains = [0.42, 0.16, 0.14];
+    types.forEach((t, idx) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = t;
+      o.frequency.value = 55 * (idx + 1);
+      g.gain.value = gains[idx];
+      o.connect(g);
+      g.connect(filterNode);
+      o.start();
+      oscs.push(o);
+    });
+  }
+
+  function setAmbientForEra(eraId) {
+    if (!audioCtx || !oscs.length) return;
+    const freqs = ERA_FREQS[eraId] || [55, 82.41, 110];
+    const now = audioCtx.currentTime;
+    oscs.forEach((o, i) => {
+      o.frequency.cancelScheduledValues(now);
+      o.frequency.setTargetAtTime(freqs[i] || freqs[0], now, 0.55);
+    });
+  }
+
+  function toggleAmbient() {
+    unlockAudio();
+    ensureAmbientGraph();
+    if (!audioCtx) return;
+    ambientOn = !ambientOn;
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    if (ambientOn) {
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      setAmbientForEra(roster.villains[currentIndex].eraId);
+      masterGain.gain.setTargetAtTime(ambientVolume * 0.22, now, 0.35);
+      $('ambientBtn').classList.add('active');
+      $('ambientIcon').textContent = '🔊';
+    } else {
+      masterGain.gain.setTargetAtTime(0.0001, now, 0.25);
+      $('ambientBtn').classList.remove('active');
+      $('ambientIcon').textContent = '🔇';
+    }
+  }
+
+  function duckAmbient(isDucked) {
+    if (!audioCtx || !duckGain) return;
+    const now = audioCtx.currentTime;
+    duckGain.gain.cancelScheduledValues(now);
+    duckGain.gain.setTargetAtTime(isDucked ? 0.25 : 1.0, now, isDucked ? 0.08 : 0.22);
+  }
+
+  function updateNarrationButtons(playing) {
+    ['frontNarrateBtn', 'backNarrateBtn'].forEach(id => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.classList.toggle('playing', playing);
+      btn.querySelector('.n-icon').textContent = playing ? '■' : '▶';
+      btn.querySelector('.n-label').textContent = playing
+        ? 'Stop'
+        : (id === 'frontNarrateBtn' ? 'Play Narration' : 'Narrate');
+    });
+  }
+
+  function stopAllVoice() {
+    clearTimeout(stingerTimer);
+    stingerTimer = null;
+    sharedAudio.pause();
+    sharedAudio.currentTime = 0;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    activePlayKind = null;
+    duckAmbient(false);
+    updateNarrationButtons(false);
+  }
+
+  sharedAudio.addEventListener('ended', () => {
+    activePlayKind = null;
+    duckAmbient(false);
+    updateNarrationButtons(false);
+  });
+
+  function playStingerDebounced(villain) {
+    clearTimeout(stingerTimer);
+    if (!stingersOn || !userGestureUnlocked || currentMode !== 'browse') return;
+    stingerTimer = setTimeout(() => {
+      if (currentMode !== 'browse') return;
+      stopAllVoice();
+      activePlayKind = 'stinger';
+      duckAmbient(true);
+      sharedAudio.src = `../assets/audio/stinger_${villain.id}.mp3`;
+      sharedAudio.play().catch(() => {
+        activePlayKind = null;
+        duckAmbient(false);
+      });
+    }, 200);
+  }
+
+  function playNarration(villain) {
+    unlockAudio();
+    if (activePlayKind === 'narration') {
+      stopAllVoice();
+      return;
+    }
+    stopAllVoice();
+    markStudied(villain.id);
+    activePlayKind = 'narration';
+    duckAmbient(true);
+    updateNarrationButtons(true);
+
+    sharedAudio.src = `../assets/audio/narration_${villain.id}.mp3`;
+    sharedAudio.play().catch(() => {
+      // Graceful Web Speech fallback only if MP3 cannot play
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(
+          `${villain.name}, ${villain.alias}. ${villain.timelineLabel}. ${villain.lore}`
+        );
+        u.rate = 0.95;
+        u.onend = () => {
+          activePlayKind = null;
+          duckAmbient(false);
+          updateNarrationButtons(false);
+        };
+        window.speechSynthesis.speak(u);
+      } else {
+        stopAllVoice();
+      }
+    });
+  }
+
+  /* ---------- STATE & RENDERING ---------- */
+  function markStudied(vid) {
+    if (!studied.has(vid)) {
+      studied.add(vid);
+      localStorage.setItem('mv_studied_v1', JSON.stringify([...studied]));
+      $('studiedCount').textContent = studied.size;
+    }
+  }
+
+  function applyEraTheme(era) {
+    const r = document.documentElement.style;
+    r.setProperty('--era-primary', era.palette.primary);
+    r.setProperty('--era-secondary', era.palette.secondary);
+    r.setProperty('--era-accent', era.palette.accent);
+    r.setProperty('--era-bg', era.palette.bg);
+    if (ambientOn) setAmbientForEra(era.id);
+  }
+
+  function crossfadeBackdrop(url) {
+    const nextSlot = activeBgSlot === 'A' ? 'B' : 'A';
+    const nextEl = $('bg' + nextSlot);
+    const prevEl = $('bg' + activeBgSlot);
+    nextEl.style.backgroundImage = `url("../${url}")`;
+    nextEl.classList.add('active');
+    prevEl.classList.remove('active');
+    activeBgSlot = nextSlot;
+  }
+
+  function renderPowerGridHtml(pg, highlightMap = null) {
+    return STAT_KEYS.map(([key, label], rowIdx) => {
+      const val = pg[key] || 0;
+      const pips = Array.from({ length: 7 }, (_, i) => {
+        const delay = (rowIdx * 45 + i * 32) + 'ms';
+        return `<span class="pip ${i < val ? 'filled' : ''}" style="transition-delay:${delay}"></span>`;
+      }).join('');
+      const cls = highlightMap && highlightMap[key] ? 'stat-row win' : 'stat-row';
+      return `
+        <div class="${cls}">
+          <span class="stat-name">${label}</span>
+          <div class="stat-pips" aria-label="${label} ${val} out of 7">${pips}</div>
+          <span class="stat-val">${val}</span>
+        </div>`;
+    }).join('');
+  }
+
+  function totalPower(pg) {
+    return STAT_KEYS.reduce((s, [k]) => s + (pg[k] || 0), 0);
+  }
+
+  function renderConnectionWithLinks(text) {
+    const container = $('backConnection');
+    container.innerHTML = '';
+    const regex = /#(\d+)/g;
+    let last = 0;
+    let m;
+    while ((m = regex.exec(text)) !== null) {
+      if (m.index > last) {
+        container.appendChild(document.createTextNode(text.slice(last, m.index)));
+      }
+      const orderNum = parseInt(m[1], 10);
+      const targetIdx = roster.villains.findIndex(v => v.order === orderNum);
+      if (targetIdx !== -1) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'conn-link';
+        btn.textContent = `#${orderNum} ${roster.villains[targetIdx].name}`;
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          unlockAudio();
+          goToCard(targetIdx, true);
+        });
+        container.appendChild(btn);
+      } else {
+        container.appendChild(document.createTextNode(m[0]));
+      }
+      last = regex.lastIndex;
+    }
+    if (last < text.length) {
+      container.appendChild(document.createTextNode(text.slice(last)));
+    }
+  }
+
+  function renderCurrentCard(triggerStinger = true) {
+    const v = roster.villains[currentIndex];
+    const era = eraMap.get(v.eraId);
+    const portraitUrl = `../assets/portraits/${v.id}.webp`;
+
+    applyEraTheme(era);
+    crossfadeBackdrop(portraitUrl);
+
+    const numStr = `${String(v.order).padStart(2, '0')} / ${roster.villains.length}`;
+    $('frontPortrait').src = portraitUrl;
+    $('frontPortrait').alt = `${v.name} — ${v.alias}`;
+    $('frontEraBadge').textContent = era.name;
+    $('frontNum').textContent = numStr;
+    $('frontTime').textContent = v.timelineLabel;
+    $('frontName').textContent = v.name;
+    $('frontAlias').textContent = v.alias;
+
+    $('backKicker').textContent = `${numStr} · ${v.timelineLabel}`;
+    $('backName').textContent = v.name;
+    $('backAlias').textContent = v.alias;
+    $('backTotal').textContent = `TOTAL ${totalPower(v.powerGrid)} / 42`;
+    $('backStats').innerHTML = renderPowerGridHtml(v.powerGrid);
+    $('backLore').textContent = v.lore;
+    $('backDebut').textContent = v.firstAppearance;
+    $('backNemesis').textContent = v.archNemesis;
+    $('backSignature').textContent = v.signature;
+    renderConnectionWithLinks(v.connection);
+
+    renderEraScrubber();
+    if (triggerStinger) playStingerDebounced(v);
+  }
+
+  function renderEraScrubber() {
+    const activeVillain = roster.villains[currentIndex];
+    const grid = $('eraGrid');
+    grid.innerHTML = '';
+
+    roster.eras.forEach(era => {
+      const list = eraVillains.get(era.id) || [];
+      const isEraActive = era.id === activeVillain.eraId;
+      const idxInEra = list.findIndex(v => v.id === activeVillain.id);
+      // Guard single-card eras (e.g. Era 5: #13 Thanos) against divide-by-zero
+      const progress = !isEraActive
+        ? 0
+        : (list.length <= 1 ? 100 : Math.round((idxInEra / (list.length - 1)) * 100));
+
+      const pill = document.createElement('div');
+      pill.className = `era-pill ${isEraActive ? 'active' : ''}`;
+      pill.style.setProperty('--pill-primary', era.palette.primary);
+      pill.style.setProperty('--pill-accent', era.palette.accent);
+      pill.setAttribute('role', 'button');
+      pill.setAttribute('tabindex', '0');
+
+      const thumbsHtml = list.map(v => {
+        const isCur = v.id === activeVillain.id;
+        return `<img class="era-thumb ${isCur ? 'current' : ''}" data-vid="${v.id}" src="../assets/portraits/${v.id}.webp" alt="${v.name}" title="#${v.order} ${v.name}" />`;
+      }).join('');
+
+      pill.innerHTML = `
+        <div class="era-pill-head">
+          <span class="era-pill-title" title="${era.name}">${ERA_SHORT_LABELS[era.id] || era.name}</span>
+          <span class="era-pill-count">${list.length}</span>
+        </div>
+        <div class="era-thumbs">${thumbsHtml}</div>
+        <div class="era-progress-track"><div class="era-progress-fill" style="width:${progress}%"></div></div>
+      `;
+
+      pill.addEventListener('click', e => {
+        unlockAudio();
+        const thumb = e.target.closest('.era-thumb');
+        if (thumb) {
+          const idx = roster.villains.findIndex(v => v.id === thumb.dataset.vid);
+          if (idx !== -1) goToCard(idx, true);
+          return;
+        }
+        if (list.length) {
+          const firstIdx = roster.villains.findIndex(v => v.id === list[0].id);
+          goToCard(firstIdx, true);
+        }
+      });
+
+      grid.appendChild(pill);
+    });
+  }
+
+  function setFlip(flipped) {
+    isFlipped = flipped;
+    $('card3d').classList.toggle('is-flipped', isFlipped);
+    if (isFlipped) markStudied(roster.villains[currentIndex].id);
+  }
+
+  function goToCard(idx, resetFlip = true) {
+    stopAllVoice();
+    const total = roster.villains.length;
+    currentIndex = (idx + total) % total;
+    if (resetFlip) setFlip(false);
+    renderCurrentCard(true);
+  }
+
+  /* ---------- QUIZ MODE ---------- */
+  function redactName(text, villain) {
+    const names = [villain.name, villain.name.replace(/^The\s+/i, ''), villain.alias]
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
+    let out = text;
+    names.forEach(n => {
+      if (n.length >= 4) {
+        const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp(esc, 'gi'), '[REDACTED]');
+      }
+    });
+    return out;
+  }
+
+  function renderQuiz() {
+    const box = $('quizContainer');
+    if (quizSubMode === 'identify') {
+      const target = roster.villains[Math.floor(Math.random() * roster.villains.length)];
+      const pool = roster.villains.filter(v => v.id !== target.id);
+      const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <div class="quiz-prompt">Identify the Villain from Classified Dossier</div>
+        <div class="lore-box" style="margin-bottom:12px;">
+          <p class="lore-text">${redactName(target.lore, target)}</p>
+        </div>
+        <div class="section-head">
+          <span class="section-label">Power Grid Signature</span>
+          <span class="power-total">Era: ${target.timelineLabel}</span>
+        </div>
+        ${renderPowerGridHtml(target.powerGrid)}
+        <div class="quiz-options">
+          ${opts.map(o => `<button class="quiz-opt" data-id="${o.id}"><span>${o.name}</span><span class="era-pill-count">${o.alias}</span></button>`).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback">
+          <span>Select the matching dossier subject.</span>
+        </div>
+      `;
+
+      box.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.dataset.id;
+          const ok = picked === target.id;
+          box.querySelectorAll('.quiz-opt').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.id === target.id) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          if (ok) { quizScore++; quizStreak++; markStudied(target.id); }
+          else { quizStreak = 0; }
+          $('quizScore').textContent = quizScore;
+          $('quizStreak').textContent = quizStreak;
+          $('quizFeedback').innerHTML = `
+            <span>${ok ? 'Correct — ' : 'Actual subject: '}<strong>#${target.order} ${target.name}</strong> (${target.timelineLabel})</span>
+            <button class="narration-btn" id="nextQBtn">Next Question →</button>
+          `;
+          $('nextQBtn').addEventListener('click', renderQuiz);
+        });
+      });
+    } else {
+      // Order Timeline (3 random villains)
+      orderPicks = [];
+      orderSet = [...roster.villains].sort(() => Math.random() - 0.5).slice(0, 3);
+      const sortedIds = [...orderSet].sort((a, b) => a.order - b.order).map(v => v.id);
+
+      box.innerHTML = `
+        <div class="quiz-prompt">Order the Timeline: Earliest Origin → Latest</div>
+        <p style="font-size:12.5px;color:var(--text-muted)">Click the three villains in strict chronological order of their in-universe origin.</p>
+        <div class="order-grid">
+          ${orderSet.map(v => `
+            <button class="order-item" data-id="${v.id}">
+              <img src="../assets/portraits/${v.id}.webp" alt="${v.name}" />
+              <strong style="font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.05em;">${v.name}</strong>
+              <span class="era-pill-count" data-badge="${v.id}">Tap to rank</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback">
+          <span>Pick #1 (earliest origin)...</span>
+        </div>
+      `;
+
+      box.querySelectorAll('.order-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (orderPicks.includes(id)) return;
+          orderPicks.push(id);
+          btn.classList.add('picked');
+          btn.querySelector('[data-badge]').textContent = `Rank #${orderPicks.length}`;
+
+          if (orderPicks.length < 3) {
+            $('quizFeedback').innerHTML = `<span>Pick #${orderPicks.length + 1}...</span>`;
+            return;
+          }
+          const ok = orderPicks.every((pid, i) => pid === sortedIds[i]);
+          if (ok) { quizScore++; quizStreak++; }
+          else { quizStreak = 0; }
+          $('quizScore').textContent = quizScore;
+          $('quizStreak').textContent = quizStreak;
+
+          const canonicalText = [...orderSet]
+            .sort((a, b) => a.order - b.order)
+            .map(v => `#${v.order} ${v.name} (${v.timelineLabel})`)
+            .join(' → ');
+          $('quizFeedback').innerHTML = `
+            <span>${ok ? 'Exact chronological order! ' : 'Canonical order: '}${canonicalText}</span>
+            <button class="narration-btn" id="nextQBtn">Next Trio →</button>
+          `;
+          $('nextQBtn').addEventListener('click', renderQuiz);
+        });
+      });
+    }
+  }
+
+  /* ---------- COMPARE MODE ---------- */
+  function initCompare() {
+    const selA = $('cmpA');
+    const selB = $('cmpB');
+    const opts = roster.villains.map((v, i) =>
+      `<option value="${i}">#${String(v.order).padStart(2, '0')} ${v.name} (${v.alias})</option>`
+    ).join('');
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    selA.value = '9';  // Doctor Doom
+    selB.value = '12'; // Thanos
+    selA.addEventListener('change', renderCompare);
+    selB.addEventListener('change', renderCompare);
+    renderCompare();
+  }
+
+  function renderCompare() {
+    const a = roster.villains[parseInt($('cmpA').value, 10) || 0];
+    const b = roster.villains[parseInt($('cmpB').value, 10) || 1];
+    const totA = totalPower(a.powerGrid);
+    const totB = totalPower(b.powerGrid);
+    const winA = {};
+    const winB = {};
+    STAT_KEYS.forEach(([k]) => {
+      winA[k] = (a.powerGrid[k] || 0) > (b.powerGrid[k] || 0);
+      winB[k] = (b.powerGrid[k] || 0) > (a.powerGrid[k] || 0);
+    });
+
+    const cardHtml = (v, tot, isWin, hi) => `
+      <div class="compare-card ${isWin ? 'winner' : ''}">
+        <div class="compare-head">
+          <img class="compare-avatar" src="../assets/portraits/${v.id}.webp" alt="${v.name}" />
+          <div>
+            <div class="back-kicker">#${String(v.order).padStart(2, '0')} · ${v.timelineLabel}</div>
+            <div class="back-title">${v.name}</div>
+            <div class="back-sub">${v.alias}</div>
+          </div>
+        </div>
+        <div class="section-head" style="margin-bottom:2px;">
+          <span class="section-label">Official Power Grid</span>
+          <span class="power-total">${tot} / 42 ${isWin ? '· ADVANTAGE' : ''}</span>
+        </div>
+        ${renderPowerGridHtml(v.powerGrid, hi)}
+      </div>
+    `;
+
+    $('compareGrid').innerHTML =
+      cardHtml(a, totA, totA > totB, winA) +
+      cardHtml(b, totB, totB > totA, winB);
+  }
+
+  /* ---------- MODE SWITCHING & EVENTS ---------- */
+  function switchMode(mode) {
+    stopAllVoice();
+    currentMode = mode;
+    document.querySelectorAll('.mode-tab').forEach(t => {
+      const act = t.dataset.mode === mode;
+      t.classList.toggle('active', act);
+      t.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    document.querySelectorAll('.view-panel').forEach(p => {
+      p.classList.toggle('active', p.id === `view-${mode}`);
+    });
+    if (mode === 'quiz') renderQuiz();
+    if (mode === 'compare') renderCompare();
+  }
+
+  function wireEvents() {
+    // Card flip
+    $('cardScene').addEventListener('click', () => {
+      unlockAudio();
+      setFlip(!isFlipped);
+    });
+
+    // Subtle metallic specular sheen tracking on hover
+    $('cardScene').addEventListener('pointermove', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      e.currentTarget.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      e.currentTarget.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+
+    // Touch swipe navigation on card
+    let touchX = null;
+    $('cardScene').addEventListener('touchstart', e => {
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    $('cardScene').addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 48) {
+        unlockAudio();
+        goToCard(currentIndex + (dx < 0 ? 1 : -1), true);
+      }
+    }, { passive: true });
+
+    // Prev / Next arrows
+    $('prevBtn').addEventListener('click', () => { unlockAudio(); goToCard(currentIndex - 1, true); });
+    $('nextBtn').addEventListener('click', () => { unlockAudio(); goToCard(currentIndex + 1, true); });
+
+    // Narration buttons (stop propagation so card doesn't flip)
+    ['frontNarrateBtn', 'backNarrateBtn'].forEach(id => {
+      $(id).addEventListener('click', e => {
+        e.stopPropagation();
+        playNarration(roster.villains[currentIndex]);
+      });
+    });
+
+    // Top bar controls
+    $('ambientBtn').addEventListener('click', toggleAmbient);
+    $('volSlider').addEventListener('input', e => {
+      ambientVolume = parseFloat(e.target.value);
+      if (ambientOn && audioCtx && masterGain) {
+        masterGain.gain.setTargetAtTime(ambientVolume * 0.22, audioCtx.currentTime, 0.1);
+      }
+    });
+    $('stingerBtn').addEventListener('click', () => {
+      unlockAudio();
+      stingersOn = !stingersOn;
+      $('stingerBtn').classList.toggle('active', stingersOn);
+      $('stingerBtn').textContent = `Stingers: ${stingersOn ? 'ON' : 'OFF'}`;
+      if (!stingersOn && activePlayKind === 'stinger') stopAllVoice();
+    });
+
+    // Mode tabs
+    document.querySelectorAll('.mode-tab').forEach(t => {
+      t.addEventListener('click', () => { unlockAudio(); switchMode(t.dataset.mode); });
+    });
+
+    // Quiz sub-tabs
+    $('qModeIdentify').addEventListener('click', () => {
+      quizSubMode = 'identify';
+      $('qModeIdentify').classList.add('active');
+      $('qModeOrder').classList.remove('active');
+      renderQuiz();
+    });
+    $('qModeOrder').addEventListener('click', () => {
+      quizSubMode = 'order';
+      $('qModeOrder').classList.add('active');
+      $('qModeIdentify').classList.remove('active');
+      renderQuiz();
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.key === 'm' || e.key === 'M') { toggleAmbient(); return; }
+      if (currentMode !== 'browse') return;
+      if (e.key === 'ArrowRight') { unlockAudio(); goToCard(currentIndex + 1, true); }
+      else if (e.key === 'ArrowLeft') { unlockAudio(); goToCard(currentIndex - 1, true); }
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); unlockAudio(); setFlip(!isFlipped); }
+      else if (e.key === 'n' || e.key === 'N') { playNarration(roster.villains[currentIndex]); }
+    });
+  }
+
+  /* ---------- BOOT ---------- */
+  async function boot() {
+    const res = await fetch('../roster.json');
+    roster = await res.json();
+    roster.eras.forEach(e => {
+      eraMap.set(e.id, e);
+      eraVillains.set(e.id, []);
+    });
+    roster.villains.forEach(v => {
+      const list = eraVillains.get(v.eraId);
+      if (list) list.push(v);
+    });
+    $('studiedCount').textContent = studied.size;
+    wireEvents();
+    initCompare();
+    renderCurrentCard(false);
+  }
+
+  boot().catch(err => console.error('Failed to boot Marvel Villain Archives:', err));
+})();
+</script>
+</body>
+</html>
