@@ -1,0 +1,450 @@
+{
+  "version": "2.0-liveaction-heroes-top15",
+  "title": "Chronological Marvel Hero Flashcards",
+  "alignment": "hero",
+  "eras": [
+    {
+      "id": "primordial-dawn",
+      "name": "Primordial & Cosmic Dawn",
+      "span": "Before Time \u2013 4 Billion BCE",
+      "palette": {
+        "primary": "#6D5BD0",
+        "secondary": "#9D6B9E",
+        "accent": "#D4AF6A",
+        "bg": "#0B0914"
+      }
+    },
+    {
+      "id": "ancient-earth",
+      "name": "Celestial Hosts & Ancient Earth",
+      "span": "1,000,000 BCE \u2013 3000 BCE",
+      "palette": {
+        "primary": "#B88644",
+        "secondary": "#3B7A6C",
+        "accent": "#DFC28C",
+        "bg": "#100D09"
+      }
+    },
+    {
+      "id": "mythic-wwii",
+      "name": "Mythic Realms, Victorian & WWII",
+      "span": "Mythic Age \u2013 1945",
+      "palette": {
+        "primary": "#9E2A2B",
+        "secondary": "#6B4E71",
+        "accent": "#C9A96E",
+        "bg": "#120B0D"
+      }
+    },
+    {
+      "id": "silver-age",
+      "name": "Heroic Age: First Wave",
+      "span": "Silver Age Dawn",
+      "palette": {
+        "primary": "#2E7D6B",
+        "secondary": "#475569",
+        "accent": "#C0C8D2",
+        "bg": "#0A0F14"
+      }
+    },
+    {
+      "id": "cosmic-escalation",
+      "name": "Cosmic & Street Escalation",
+      "span": "Bronze Age",
+      "palette": {
+        "primary": "#7C5CBF",
+        "secondary": "#B87333",
+        "accent": "#6CA6C1",
+        "bg": "#0B0A16"
+      }
+    },
+    {
+      "id": "modern-multiversal",
+      "name": "Symbiotes, God-Killers & Multiverse",
+      "span": "Modern Era \u2013 31st Century",
+      "palette": {
+        "primary": "#2B8A9C",
+        "secondary": "#8F2D46",
+        "accent": "#94A3B8",
+        "bg": "#090B10"
+      }
+    }
+  ],
+  "heroes": [
+    {
+      "order": 1,
+      "id": "eternity",
+      "name": "Eternity",
+      "alias": "The Living Multiverse",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "Birth of the Multiverse (Seventh/Eighth Cosmos)",
+      "firstAppearance": "Strange Tales #138 (1965)",
+      "archNemesis": "The First Firmament & Dormammu",
+      "signature": "Omnipresent Cosmic Consciousness & Manipulation of Time and Space",
+      "connection": "Born from the shattering of the First Firmament (Villain #1) to embody all creation.",
+      "lore": "The sentient embodiment of every reality, star, and second across the Marvel Multiverse. Representing the totality of life and time, Eternity stands as the ultimate cosmic counterweight to oblivion and the First Firmament's hunger to collapse all worlds back into one.",
+      "canonLocation": "The Superflow at the luminous edge of the Multiverse, surrounded by shimmering fractal galaxies and nebulae forming a colossal celestial silhouette",
+      "powerGrid": {
+        "intelligence": 7,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 2
+      },
+      "faction": "hero",
+      "signatureVfx": "cosmic-nebula",
+      "defenseReaction": "reality-phase"
+    },
+    {
+      "order": 2,
+      "id": "living-tribunal",
+      "name": "The Living Tribunal",
+      "alias": "Judge of the Multiverse",
+      "eraId": "primordial-dawn",
+      "timelineLabel": "Dawn of Multiversal Law",
+      "firstAppearance": "Strange Tales #157 (1967)",
+      "archNemesis": "The Beyonders & Cosmic Imbalance",
+      "signature": "Three-Faced Judgment (Equity, Necessity, Vengeance) & Nullification of the Infinity Gems",
+      "connection": "Appointed directly by the One Above All to police entities like Galactus (Villain #3) and Arishem (Villain #5).",
+      "lore": "Existing simultaneously across every universe in the Multiverse, this towering golden arbiter serves as the supreme magistrate of creation. Its three faces\u2014Equity, Necessity, and Vengeance\u2014must reach unanimous agreement before it passes judgment capable of erasing entire realities or shutting down the Infinity Gauntlet with a thought.",
+      "canonLocation": "The astral Court of the Multiverse suspended above a radiant golden-obsidian cosmic Void filled with orbiting realities",
+      "powerGrid": {
+        "intelligence": 7,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "golden-judgment",
+      "defenseReaction": "multiversal-nullify"
+    },
+    {
+      "order": 3,
+      "id": "odin",
+      "name": "Odin",
+      "alias": "All-Father of Asgard",
+      "eraId": "ancient-earth",
+      "timelineLabel": "1,000,000 BCE \u2013 Reign of Asgard",
+      "firstAppearance": "Journey into Mystery #85 (1962)",
+      "archNemesis": "Surtur, Mangog & the Celestials",
+      "signature": "The Odinforce, Spear Gungnir & Destroyer Armor",
+      "connection": "Led the Avengers of 1,000,000 BCE and fathered Thor (#6) while raising Loki (Villain #7).",
+      "lore": "King of Asgard and Skyfather of the Nine Realms, Odin sacrificed his own eye at Mimir's Well for cosmic wisdom and forged the Avengers of 1,000,000 BCE to defend primordial Earth from a fallen Celestial. Wielding the galaxy-shattering Odinforce and the unerring spear Gungnir, he stood for millennia as creation's fiercest mythic bulwark.",
+      "canonLocation": "The grand obsidian-and-gold Throne Room of Asgard with towering runic pillars, Bifrost starlight streaming through high arches, and Ravens Huginn and Muninn perched nearby",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 7,
+        "speed": 6,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 6
+      },
+      "faction": "hero",
+      "signatureVfx": "odinforce-spear",
+      "defenseReaction": "asgardian-ward"
+    },
+    {
+      "order": 4,
+      "id": "agamotto",
+      "name": "Agamotto",
+      "alias": "The First Sorcerer Supreme",
+      "eraId": "ancient-earth",
+      "timelineLabel": "1,000,000 BCE (Primordial Earth)",
+      "firstAppearance": "Strange Tales #115 (1963)",
+      "archNemesis": "Chthon & the Elder Gods",
+      "signature": "Eye of Agamotto, Orb of Agamotto & Book of the Vishanti",
+      "connection": "Son of Elder Goddess Oshtur; forged the mystic relics later inherited by Doctor Strange (#9) to repel Chthon (Villain #4).",
+      "lore": "Born from a tear of the benevolent Elder Goddess Oshtur, Agamotto walked primordial Earth as humanity's very first Sorcerer Supreme and fought alongside Odin in the Avengers of 1,000,000 BCE. He crafted the Eye of Agamotto and co-authored the Book of the Vishanti as the supreme counter-grimoire to Chthon's Darkhold.",
+      "canonLocation": "A luminous primordial Sanctum carved into misty Himalayan stone spires, ringed by floating golden Vishanti mandala sigils and the blazing Eye of Agamotto",
+      "powerGrid": {
+        "intelligence": 6,
+        "strength": 4,
+        "speed": 6,
+        "durability": 6,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "vishanti-mandala",
+      "defenseReaction": "eldritch-shield"
+    },
+    {
+      "order": 5,
+      "id": "hercules",
+      "name": "Hercules",
+      "alias": "Prince of Power",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "Mythic Age of Ancient Greece (~1300 BCE)",
+      "firstAppearance": "Journey into Mystery Annual #1 (1965)",
+      "archNemesis": "Ares, Pluto & the Chaos King",
+      "signature": "Adamantine Golden Mace & Immortal Olympian Strength",
+      "connection": "Son of Zeus and timeless rival-turned-brother-in-arms to Thor (#6) across millennia.",
+      "lore": "Demigod son of Zeus who completed the legendary Twelve Labors and ascended to immortality on Mount Olympus. Armed with his indestructible adamantine mace and unmatched brawling mastery, Hercules has traded blows with the Hulk, lifted the heavens themselves, and saved the Multiverse from the Chaos King.",
+      "canonLocation": "Sun-drenched marble colonnades of Mount Olympus above dramatic storm clouds, with ancient bronze braziers and colossal statues behind him",
+      "powerGrid": {
+        "intelligence": 3,
+        "strength": 7,
+        "speed": 3,
+        "durability": 6,
+        "energy": 1,
+        "fighting": 7
+      },
+      "faction": "hero",
+      "signatureVfx": "olympian-shockwave",
+      "defenseReaction": "adamantine-brace"
+    },
+    {
+      "order": 6,
+      "id": "thor",
+      "name": "Thor",
+      "alias": "God of Thunder",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "Mythic Age \u2013 Modern All-Father",
+      "firstAppearance": "Journey into Mystery #83 (1962)",
+      "archNemesis": "Loki, Gorr the God Butcher & Knull",
+      "signature": "Uru Hammer Mjolnir, Godblast & the Thorforce",
+      "connection": "Shattered Knull's (Villain #2) symbiote dragons in the Middle Ages and stands as eternal foil to Loki (Villain #7).",
+      "lore": "Crown Prince of Asgard and eventual inheritor of the All-Father's throne, Thor Odinson channels the fury of cosmic tempests through the enchanted Uru hammer Mjolnir. From slaying frost giants in the Viking Age to unleashing the Godblast against Galactus and Celestial hosts, he is the ultimate mythic champion of Earth and the Ten Realms.",
+      "canonLocation": "The shattered crystalline Rainbow Bridge of the Bifrost above Asgard, crackling with blinding forked lightning against a dark cosmic tempest",
+      "powerGrid": {
+        "intelligence": 3,
+        "strength": 7,
+        "speed": 7,
+        "durability": 6,
+        "energy": 6,
+        "fighting": 6
+      },
+      "faction": "hero",
+      "signatureVfx": "bifrost-lightning",
+      "defenseReaction": "mjolnir-deflect"
+    },
+    {
+      "order": 7,
+      "id": "captain-america",
+      "name": "Captain America",
+      "alias": "The First Avenger",
+      "eraId": "mythic-wwii",
+      "timelineLabel": "World War II (1941) \u2013 Modern Era",
+      "firstAppearance": "Captain America Comics #1 (1941)",
+      "archNemesis": "Red Skull & HYDRA",
+      "signature": "Proto-Adamantium Vibranium Shield & Peerless Tactical Command",
+      "connection": "Shattered Red Skull's (Villain #8) WWII war machine and proved worthy to wield Mjolnir alongside Thor (#6).",
+      "lore": "Transformed from a frail Brooklyn volunteer into the pinnacle of human potential by Project Rebirth, Steve Rogers led the Allied charge against HYDRA before being frozen in Arctic ice for decades. Though mortal among gods, his unbreakable will, peerless battlefield command, and worthiness to lift Mjolnir make him the undisputed heart of Marvel's greatest heroes.",
+      "canonLocation": "A rain-lashed, battle-scarred 1940s European stone fortress courtyard at dusk, lit by distant embers, searchlights, and swirling ash",
+      "powerGrid": {
+        "intelligence": 4,
+        "strength": 3,
+        "speed": 3,
+        "durability": 3,
+        "energy": 1,
+        "fighting": 7
+      },
+      "faction": "hero",
+      "signatureVfx": "vibranium-ricochet",
+      "defenseReaction": "shield-absorb"
+    },
+    {
+      "order": 8,
+      "id": "hulk",
+      "name": "Hulk",
+      "alias": "The Worldbreaker",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age Dawn (Gamma Bomb Test)",
+      "firstAppearance": "The Incredible Hulk #1 (1962)",
+      "archNemesis": "The Leader, Abomination & Maestro",
+      "signature": "Limitless Rage-Fueled Strength & Immortal Gamma Regeneration",
+      "connection": "Founding Avenger whose gamma-powered might shattered asteroids twice Earth's size and shook continents.",
+      "lore": "Born when nuclear physicist Bruce Banner shielded a teenager from an experimental gamma bomb, the Hulk is a living force of nature whose strength has no upper ceiling\u2014the madder he gets, the stronger he becomes. Bound to the mystical Green Door of gamma immortality, the Worldbreaker has held tectonic plates together and gone toe-to-toe with gods.",
+      "canonLocation": "A fractured New Mexico desert gamma-test crater at twilight, glowing with eerie emerald radiation fissures and shattered basalt boulders",
+      "powerGrid": {
+        "intelligence": 2,
+        "strength": 7,
+        "speed": 4,
+        "durability": 7,
+        "energy": 3,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "gamma-thunderclap",
+      "defenseReaction": "rage-tank"
+    },
+    {
+      "order": 9,
+      "id": "doctor-strange",
+      "name": "Doctor Strange",
+      "alias": "Sorcerer Supreme",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age (Sanctum Sanctorum)",
+      "firstAppearance": "Strange Tales #110 (1963)",
+      "archNemesis": "Dormammu, Baron Mordo & Chthon",
+      "signature": "Cloak of Levitation, Eye of Agamotto & Spells of the Vishanti",
+      "connection": "Heir to Agamotto's (#4) mystic mantle and Earth's frontline defender against Chthon (Villain #4) and Doctor Doom (Villain #10).",
+      "lore": "Once an arrogant neurosurgeon whose hands were ruined in a crash, Stephen Strange traveled to Kamar-Taj and mastered the mystic arts under the Ancient One. As Earth's Sorcerer Supreme, he invokes the primordial Vishanti and bends dimensional reality to hold back eldritch gods, Dark Dimension warlords, and multiversal incursions.",
+      "canonLocation": "The candlelit, vaulted library of the Sanctum Sanctorum in Greenwich Village, framed by the iconic circular Seal of the Vishanti window and swirling golden eldritch portals",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 2,
+        "speed": 5,
+        "durability": 4,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "crimson-bands",
+      "defenseReaction": "mirror-dimension"
+    },
+    {
+      "order": 10,
+      "id": "jean-grey",
+      "name": "Jean Grey",
+      "alias": "White Phoenix of the Crown",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age \u2013 The White Hot Room",
+      "firstAppearance": "The X-Men #1 (1963)",
+      "archNemesis": "Mr. Sinister, Magneto & Enigma",
+      "signature": "Omega-Level Telepathy/Telekinesis & Cosmic Phoenix Force",
+      "connection": "Original X-Man and eternal heart of the Phoenix Force that rivals Galactus (Villain #3) and burns across creation.",
+      "lore": "An Omega-level mutant telepath and telekinetic who became the one true, eternal avatar of the cosmic Phoenix Force\u2014the sum of all life and psionic energy across the Multiverse. As the White Phoenix of the Crown inside the White Hot Room, Jean Grey can hold entire universes in her hands and heal shattered timelines with a single flame.",
+      "canonLocation": "The radiant, cathedral-like expanse of the White Hot Room, where molten solar-gold Phoenix flames arc around floating cosmic starlight",
+      "powerGrid": {
+        "intelligence": 4,
+        "strength": 5,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "phoenix-flare",
+      "defenseReaction": "tk-barrier"
+    },
+    {
+      "order": 11,
+      "id": "scarlet-witch",
+      "name": "Scarlet Witch",
+      "alias": "Nexus Being of Chaos Magic",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age \u2013 Mount Wundagore",
+      "firstAppearance": "The X-Men #4 (1964)",
+      "archNemesis": "Chthon & Magneto",
+      "signature": "Chaos Magic Hexes & Multiversal Reality Warping",
+      "connection": "Touched at birth by Chthon (Villain #4) on Mount Wundagore and once aligned with Magneto (Villain #9) before becoming a legendary Avenger.",
+      "lore": "Born on the slopes of Mount Wundagore under the shadow of the Elder God Chthon, Wanda Maximoff wields raw Chaos Magic amplified by her status as Earth-616's singular Nexus Being. Capable of reshaping probability, rewriting reality across the globe with three whispered words, and even absorbing the Darkhold itself, she is one of creation's most formidable wildcards.",
+      "canonLocation": "A windswept, crimson-lit stone citadel balcony high on Mount Wundagore at midnight, surrounded by fracturing crimson hex runes and storm clouds",
+      "powerGrid": {
+        "intelligence": 4,
+        "strength": 2,
+        "speed": 3,
+        "durability": 3,
+        "energy": 7,
+        "fighting": 3
+      },
+      "faction": "hero",
+      "signatureVfx": "chaos-hex",
+      "defenseReaction": "probability-warp"
+    },
+    {
+      "order": 12,
+      "id": "silver-surfer",
+      "name": "Silver Surfer",
+      "alias": "Sentinel of the Spaceways",
+      "eraId": "silver-age",
+      "timelineLabel": "Heroic Age (Arrival of Galactus)",
+      "firstAppearance": "Fantastic Four #48 (1966)",
+      "archNemesis": "Galactus, Mephisto & Thanos",
+      "signature": "The Power Cosmic & Indestructible Cosmic Surfboard",
+      "connection": "Sacrificed his freedom to serve Galactus (Villain #3), then rebelled on Earth to defend humanity.",
+      "lore": "To spare his utopian homeworld of Zenn-La from annihilation, astronomer Norrin Radd volunteered to become the herald of Galactus and was clad in an impervious silver shell imbued with the Power Cosmic. Stirred by humanity's nobility, the Surfer defied his master and now roams the cosmos at faster-than-light speeds manipulating matter, stars, and cosmic energy.",
+      "canonLocation": "The gleaming event horizon of a deep-space supernova nebula, standing atop his mirror-chrome surfboard amid swirling silver-blue cosmic currents",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "power-cosmic-beam",
+      "defenseReaction": "chrome-phase"
+    },
+    {
+      "order": 13,
+      "id": "franklin-richards",
+      "name": "Franklin Richards",
+      "alias": "Shaper of Worlds",
+      "eraId": "cosmic-escalation",
+      "timelineLabel": "Bronze Age \u2013 Rebuilder of the Eighth Cosmos",
+      "firstAppearance": "Fantastic Four Annual #6 (1968)",
+      "archNemesis": "The Celestials & Doctor Doom",
+      "signature": "Pocket-Universe Creation & Multiversal Reality Architecture",
+      "connection": "Son of Reed and Sue Richards who rebuilt the Multiverse after Secret Wars and once made Galactus (Villain #3) his herald.",
+      "lore": "Born to Fantastic Four founders Reed and Sue Richards, Franklin Richards manifested reality-warping powers so vast that the Celestials classified him as Beyond Omega. As a child he created entire pocket universes under his bedsheets, and alongside his family he literally dreamt the Eighth Cosmos back into existence after the collapse of the Multiverse.",
+      "canonLocation": "A luminous deep-space nexus above the Baxter Building observatory, cradling a swirling miniature blue-gold galaxy between his hands against a starlit cosmic horizon",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 4,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 2
+      },
+      "faction": "hero",
+      "signatureVfx": "pocket-nova",
+      "defenseReaction": "reality-rewrite"
+    },
+    {
+      "order": 14,
+      "id": "adam-warlock",
+      "name": "Adam Warlock",
+      "alias": "Avatar of Life",
+      "eraId": "cosmic-escalation",
+      "timelineLabel": "Bronze Age (The Infinity Saga)",
+      "firstAppearance": "Fantastic Four #67 (1967)",
+      "archNemesis": "Thanos & The Magus",
+      "signature": "Quantum Magic, Karmic Staff & Mastery of the Soul Gem",
+      "connection": "Cosmic rival and reluctant foil to Thanos (Villain #13) throughout the Infinity Gauntlet saga.",
+      "lore": "Engineered by the Enclave as the pinnacle of human evolution before being reborn in a golden cosmic cocoon, Adam Warlock became the living avatar of Life and longtime keeper of the Soul Gem. As the master strategist who orchestrated the defeat of Thanos during the Infinity Gauntlet crisis, he even briefly ascended to become the new Living Tribunal.",
+      "canonLocation": "A gilded cosmic sanctuary floating above the emerald-and-gold Soul World, illuminated by blazing solar-amber quantum energy rings",
+      "powerGrid": {
+        "intelligence": 5,
+        "strength": 6,
+        "speed": 7,
+        "durability": 6,
+        "energy": 7,
+        "fighting": 5
+      },
+      "faction": "hero",
+      "signatureVfx": "soul-quantum-burst",
+      "defenseReaction": "karmic-barrier"
+    },
+    {
+      "order": 15,
+      "id": "sentry",
+      "name": "Sentry",
+      "alias": "The Golden Guardian",
+      "eraId": "modern-multiversal",
+      "timelineLabel": "Modern Era (The Golden Sentry Serum)",
+      "firstAppearance": "The Sentry #1 (2000)",
+      "archNemesis": "The Void & Knull",
+      "signature": "Power of a Million Exploding Suns & Molecular Manipulation",
+      "connection": "Stood as Earth's supreme solar powerhouse until his fateful clash with Knull (Villain #2) during King in Black.",
+      "lore": "Imbued by an amplified Golden Sentry Serum with the power of a million exploding suns, Robert Reynolds is an ageless, near-invincible powerhouse capable of shattering worlds, overpowering the Molecule Man, and tearing gods apart with his bare hands. Forever locked in an internal war against his dark shadow, the Void, he represents the terrifying peak of modern superhero might.",
+      "canonLocation": "High above Manhattan's Watchtower spire piercing golden storm clouds at sunset, bathed in blinding solar corona light",
+      "powerGrid": {
+        "intelligence": 4,
+        "strength": 7,
+        "speed": 7,
+        "durability": 7,
+        "energy": 7,
+        "fighting": 4
+      },
+      "faction": "hero",
+      "signatureVfx": "solar-corona",
+      "defenseReaction": "golden-brace"
+    }
+  ]
+}

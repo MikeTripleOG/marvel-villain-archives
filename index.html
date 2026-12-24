@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Chronological Marvel Villain Flashcards</title>
+<title>Marvel Multiverse Archives — Heroes &amp; Villains</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230B0914%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22serif%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23D4AF6A%22>MV</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1515,6 +1515,402 @@
     .cyber-grid, .scan-sweep, .front-scan, .top-bar::after { animation: none; }
   }
 
+
+  /* ================= HEROES + LIVE-ACTION VFX & BATTLE CHOREOGRAPHY ================= */
+  .faction-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .faction-btn {
+    appearance: none;
+    padding: 5px 13px;
+    border-radius: 4px;
+    border: 1px solid var(--hud-line);
+    background: rgba(8, 16, 28, 0.72);
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinematic);
+  }
+  .faction-btn:hover { color: var(--hud-cyan); border-color: var(--hud-cyan); }
+  .faction-btn.active {
+    color: #06131E;
+    background: var(--hud-cyan);
+    border-color: var(--hud-cyan);
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(63, 224, 255, 0.42);
+  }
+  .faction-btn[data-faction="hero"].active {
+    background: linear-gradient(180deg, #FFE082, #D4AF37);
+    border-color: #FFE082;
+    color: #161002;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+  }
+  .faction-btn[data-faction="villain"].active {
+    background: linear-gradient(180deg, #FF6B7B, #D92638);
+    border-color: #FF6B7B;
+    color: #FFF;
+    box-shadow: 0 0 18px rgba(255, 77, 94, 0.48);
+  }
+
+  .faction-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+  }
+  .faction-pill.hero { color: #F7D47A; background: rgba(212, 175, 55, 0.18); }
+  .faction-pill.villain { color: #FF7885; background: rgba(255, 77, 94, 0.18); }
+
+  /* Video-ready live-action portrait overlay */
+  .portrait-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .portrait-video.ready { opacity: 1; }
+
+  /* Live-Action 2.5D Intro Push-In & Signature Power Aura */
+  .portrait-img.intro-alive {
+    animation: introKenBurns 2.8s var(--ease-cinematic) forwards;
+  }
+  @keyframes introKenBurns {
+    0%   { transform: scale(1.12) translateY(8px); filter: brightness(0.75) contrast(1.12); }
+    35%  { transform: scale(1.04) translateY(-2px); filter: brightness(1.14) contrast(1.08); }
+    100% { transform: scale(1.0) translateY(0); filter: brightness(1) contrast(1); }
+  }
+  .intro-aura {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 50% 40%, var(--vfx-color, rgba(63,224,255,0.45)) 0%, transparent 62%),
+      linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  .intro-aura.fire {
+    animation: introAuraSweep 1.6s var(--ease-cinematic) forwards;
+  }
+  @keyframes introAuraSweep {
+    0%   { opacity: 0; transform: scale(0.92); }
+    25%  { opacity: 0.92; transform: scale(1.02); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+
+  /* Versus Arena VFX Layer */
+  .vs-arena { position: relative; overflow: hidden; }
+  .vs-vfx-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .vfx-beam {
+    position: absolute;
+    top: 44%;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--beam-c, #3FE0FF), #FFFFFF, var(--beam-c, #3FE0FF), transparent);
+    box-shadow: 0 0 26px var(--beam-c, #3FE0FF), 0 0 56px var(--beam-c, #3FE0FF);
+    opacity: 0;
+    transform-origin: left center;
+  }
+  .vfx-beam.from-a {
+    left: 22%;
+    width: 56%;
+    animation: beamAtoB 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .vfx-beam.from-b {
+    right: 22%;
+    width: 56%;
+    transform-origin: right center;
+    animation: beamBtoA 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .vfx-beam.slash {
+    height: 6px;
+    border-radius: 2px;
+    transform: rotate(-8deg);
+  }
+  @keyframes beamAtoB {
+    0%   { opacity: 0; transform: scaleX(0.08) translateX(-12%); }
+    25%  { opacity: 1; transform: scaleX(1.05) translateX(4%); }
+    100% { opacity: 0; transform: scaleX(1.12) translateX(16%); }
+  }
+  @keyframes beamBtoA {
+    0%   { opacity: 0; transform: scaleX(0.08) translateX(12%); }
+    25%  { opacity: 1; transform: scaleX(1.05) translateX(-4%); }
+    100% { opacity: 0; transform: scaleX(1.12) translateX(-16%); }
+  }
+
+  /* Impact Shockwave & Reactive Defense Shield on Defender Frame */
+  .vfx-impact {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.92) 0%, var(--beam-c, #FFB02E) 28%, transparent 72%);
+    mix-blend-mode: screen;
+    animation: impactBurst 0.52s var(--ease-cinematic) forwards;
+  }
+  @keyframes impactBurst {
+    0%   { opacity: 0; transform: scale(0.35); }
+    22%  { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 0; transform: scale(1.45); }
+  }
+
+  .vfx-shield {
+    position: absolute;
+    inset: 10px;
+    z-index: 13;
+    border-radius: 12px;
+    pointer-events: none;
+    border: 2px solid var(--shield-c, #3FE0FF);
+    background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--shield-c, #3FE0FF) 36%, transparent) 0%, transparent 72%);
+    box-shadow: 0 0 30px var(--shield-c, #3FE0FF) inset, 0 0 28px var(--shield-c, #3FE0FF);
+    animation: shieldFlash 0.68s var(--ease-cinematic) forwards;
+  }
+  @keyframes shieldFlash {
+    0%   { opacity: 0; transform: scale(0.75); }
+    25%  { opacity: 1; transform: scale(1.03); }
+    70%  { opacity: 0.85; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+
+  /* Physical Recoil, Knockback, Evade, and Camera Shake */
+  .vs-recoil-r { animation: vsRecoilR 0.46s var(--ease-cinematic); }
+  .vs-recoil-l { animation: vsRecoilL 0.46s var(--ease-cinematic); }
+  @keyframes vsRecoilR {
+    0%   { transform: translateX(0) rotate(0deg); }
+    24%  { transform: translateX(22px) rotate(3.4deg) scale(0.96); filter: brightness(1.45); }
+    65%  { transform: translateX(-5px) rotate(-0.8deg); }
+    100% { transform: translateX(0) rotate(0deg); filter: brightness(1); }
+  }
+  @keyframes vsRecoilL {
+    0%   { transform: translateX(0) rotate(0deg); }
+    24%  { transform: translateX(-22px) rotate(-3.4deg) scale(0.96); filter: brightness(1.45); }
+    65%  { transform: translateX(5px) rotate(0.8deg); }
+    100% { transform: translateX(0) rotate(0deg); filter: brightness(1); }
+  }
+  .vs-evade { animation: vsEvadeShift 0.5s var(--ease-cinematic); }
+  @keyframes vsEvadeShift {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    35%  { transform: translateY(-14px) scale(0.94); opacity: 0.45; filter: blur(2px); }
+    100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  }
+  .vs-arena-shake { animation: vsArenaShake 0.42s linear; }
+  @keyframes vsArenaShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    18% { transform: translate3d(-7px, 4px, 0); }
+    36% { transform: translate3d(7px, -4px, 0); }
+    54% { transform: translate3d(-5px, -3px, 0); }
+    72% { transform: translate3d(5px, 3px, 0); }
+  }
+  .vs-dmg.deflect {
+    color: #3FE0FF !important;
+    text-shadow: 0 0 18px rgba(63, 224, 255, 0.85) !important;
+    font-size: 16px !important;
+  }
+  .vs-dmg.deflect small { color: #FFE082 !important; }
+
+
+  /* ================= DISTINCT HERO UI THEME (VILLAINS UNTOUCHED!) ================= */
+  body.theme-hero {
+    --hud-cyan: #5CC8FF;
+    --hud-amber: #F7D47A;
+    --hud-line: rgba(245, 208, 97, 0.32);
+  }
+  body.theme-hero .top-bar {
+    background: linear-gradient(180deg, rgba(16, 26, 48, 0.92), rgba(10, 18, 34, 0.86));
+    border-bottom-color: rgba(245, 208, 97, 0.38);
+    box-shadow: 0 8px 32px rgba(20, 48, 96, 0.42);
+  }
+  body.theme-hero .brand-mark {
+    background: linear-gradient(135deg, #FFE48F, #C99A2E);
+    color: #0D1628;
+    border-color: #FFF0B8;
+    box-shadow: 0 0 18px rgba(245, 208, 97, 0.55);
+  }
+  body.theme-hero .status-strip {
+    background: linear-gradient(90deg, rgba(18, 32, 60, 0.88), rgba(28, 24, 14, 0.82), rgba(18, 32, 60, 0.88));
+    border-bottom-color: rgba(245, 208, 97, 0.3);
+  }
+  body.theme-hero .cyber-grid {
+    background-image:
+      linear-gradient(rgba(92, 200, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 208, 97, 0.06) 1px, transparent 1px);
+  }
+  body.theme-hero .card-hud .ret {
+    border-color: #F7D47A !important;
+    filter: drop-shadow(0 0 8px rgba(247, 212, 122, 0.7));
+  }
+  body.theme-hero .hud-side {
+    color: rgba(247, 212, 122, 0.72);
+  }
+  body.theme-hero .card-front {
+    border: 1px solid rgba(247, 212, 122, 0.62);
+    box-shadow:
+      0 26px 70px rgba(0, 0, 0, 0.75),
+      0 0 36px rgba(245, 208, 97, 0.22),
+      inset 0 0 0 1px rgba(255, 238, 178, 0.28);
+  }
+  body.theme-hero .bevel-frame {
+    border-color: rgba(247, 212, 122, 0.5);
+    box-shadow: inset 0 0 28px rgba(92, 200, 255, 0.16);
+  }
+  body.theme-hero .card-back {
+    background: linear-gradient(155deg, rgba(16, 28, 52, 0.96) 0%, rgba(12, 20, 38, 0.98) 55%, rgba(28, 24, 14, 0.96) 100%);
+    border: 1px solid rgba(247, 212, 122, 0.55);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.75), 0 0 34px rgba(92, 200, 255, 0.22);
+  }
+  body.theme-hero .front-gradient {
+    background: linear-gradient(180deg, rgba(10, 20, 42, 0.35) 0%, rgba(10, 18, 36, 0.08) 42%, rgba(12, 20, 38, 0.88) 78%, rgba(14, 22, 40, 0.98) 100%);
+  }
+  body.theme-hero .stat-bar-fill {
+    background: linear-gradient(90deg, #4FB6FF, #F7D47A) !important;
+    box-shadow: 0 0 10px rgba(247, 212, 122, 0.55);
+  }
+  body.theme-hero .era-tag {
+    color: #FFE48F;
+    border-color: rgba(247, 212, 122, 0.5);
+    background: rgba(16, 28, 54, 0.78);
+  }
+  body.theme-hero .chrono-bar {
+    background: linear-gradient(180deg, rgba(14, 24, 46, 0.88), rgba(10, 16, 30, 0.94));
+    border-top-color: rgba(247, 212, 122, 0.32);
+  }
+
+  /* Distinct Hero vs Villain fighter framing inside Versus (Villains keep exact original look!) */
+  .vs-fighter.is-hero .vs-portrait-frame {
+    border: 1.5px solid rgba(247, 212, 122, 0.72) !important;
+    box-shadow: 0 0 28px rgba(245, 208, 97, 0.25), inset 0 0 24px rgba(92, 200, 255, 0.18) !important;
+  }
+  .vs-fighter.is-hero .fcorner {
+    border-color: #FFE48F !important;
+  }
+  .vs-fighter.is-hero .vs-fighter-tag {
+    background: linear-gradient(90deg, rgba(245, 208, 97, 0.92), rgba(212, 175, 55, 0.88)) !important;
+    color: #101624 !important;
+    font-weight: 700;
+  }
+  .vs-fighter.is-hero .vs-hp-fill {
+    background: linear-gradient(90deg, #4FB6FF, #F7D47A) !important;
+    box-shadow: 0 0 12px rgba(247, 212, 122, 0.65);
+  }
+  .vs-pick.is-hero {
+    border-color: rgba(247, 212, 122, 0.55) !important;
+    background: linear-gradient(135deg, rgba(18, 32, 60, 0.82), rgba(32, 26, 12, 0.65)) !important;
+  }
+  .vs-pick.is-hero .vs-pick-label {
+    color: #F7D47A !important;
+  }
+
+
+  /* ================= APP INTRO CUTSCENE OVERLAY ================= */
+  .intro-cutscene {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #04060B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease-cinematic);
+  }
+  .intro-cutscene.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .intro-cutscene video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .intro-cutscene-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(4,6,11,0.72) 0%, transparent 18%, transparent 72%, rgba(4,6,11,0.88) 100%),
+      radial-gradient(circle at center, transparent 52%, rgba(4,6,11,0.68) 100%);
+  }
+  .intro-cutscene-title {
+    position: absolute;
+    bottom: 42px;
+    left: 44px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .intro-cutscene-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: #F7D47A;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .intro-cutscene-heading {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 3.2vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+  }
+  .intro-cutscene-controls {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+  }
+  .intro-ctrl-btn {
+    appearance: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(8, 14, 24, 0.72);
+    backdrop-filter: blur(10px);
+    color: #F8FAFC;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .intro-ctrl-btn:hover {
+    border-color: #F7D47A;
+    color: #F7D47A;
+    background: rgba(16, 24, 40, 0.9);
+  }
+  .intro-ctrl-btn.primary {
+    border-color: rgba(247, 212, 122, 0.65);
+    color: #F7D47A;
+  }
+
 </style>
 </head>
 <body>
@@ -1535,13 +1931,26 @@
   <div class="backdrop-vignette"></div>
 </div>
 
+<div id="introCutscene" class="intro-cutscene" role="dialog" aria-modal="true" aria-label="App Intro Cutscene">
+  <video id="introCutsceneVideo" muted playsinline preload="auto"></video>
+  <div class="intro-cutscene-vignette"></div>
+  <div class="intro-cutscene-title">
+    <div class="intro-cutscene-kicker">S.W.O.R.D. // AVENGERS MULTIVERSE ARCHIVES</div>
+    <div class="intro-cutscene-heading">HEROES &amp; VILLAINS</div>
+  </div>
+  <div class="intro-cutscene-controls">
+    <button id="introMuteBtn" class="intro-ctrl-btn" type="button">🔇 Sound Off</button>
+    <button id="introSkipBtn" class="intro-ctrl-btn primary" type="button">Enter Archives →</button>
+  </div>
+</div>
+
 <div class="app-shell">
   <header class="top-bar">
     <div class="brand">
       <div class="brand-mark">MV</div>
       <div>
-        <div class="brand-title">Marvel Villain Archives</div>
-        <div class="brand-sub"><span class="live-dot"></span>S.W.O.R.D. Threat Intelligence · Top 15</div>
+        <div class="brand-title">Marvel Multiverse Archives</div>
+        <div class="brand-sub"><span class="live-dot"></span>S.W.O.R.D. Intelligence · 15 Heroes &amp; 15 Villains</div>
       </div>
     </div>
 
@@ -1558,11 +1967,12 @@
         <span id="ambientIcon">🔇</span> <span>Ambient</span>
       </button>
       <input id="volSlider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Ambient volume" />
+      <button id="replayIntroBtn" class="pill-btn" style="display:none" title="Replay Cinematic Intro">🎬 Intro</button>
       <button id="stingerBtn" class="pill-btn active" title="Auto-play Villain Name Stingers on Card Display">
         <span>Stingers: ON</span>
       </button>
       <div class="mastery-pill" title="Studied villains">
-        <strong id="studiedCount">0</strong> / 15
+        <strong id="studiedCount">0</strong> / <span id="totalDeckCount">30</span>
       </div>
     </div>
   </header>
@@ -1570,7 +1980,7 @@
   <div class="status-strip" aria-hidden="true">
     <span class="st-sys">SYS // <b>MARVEL-616 ARCHIVE</b></span>
     <span>THREAT CLASS // <b id="stThreat" class="st-threat">—</b></span>
-    <span class="st-ticker" id="stTicker">UPLINK NOMINAL · 15 SUBJECTS INDEXED · AUDIO CORE ONLINE</span>
+    <span class="st-ticker" id="stTicker">UPLINK NOMINAL · 30 SUBJECTS INDEXED (15 HEROES · 15 VILLAINS) · LIVE-ACTION VFX ONLINE</span>
     <span>CHRONO INDEX // <b id="stChrono">01 / 15</b></span>
     <span class="st-amber">AUDIO TELEMETRY // <b id="stAudio">IDLE</b></span>
     <span class="st-clock" id="stClock">00:00:00</span>
@@ -1579,6 +1989,11 @@
   <main class="main-stage">
     <!-- MODE 1: TIMELINE BROWSE -->
     <section id="view-browse" class="view-panel active">
+      <div class="faction-bar" role="group" aria-label="Filter deck by alignment">
+        <button class="faction-btn active" data-faction="all" type="button">All Archives (30)</button>
+        <button class="faction-btn" data-faction="hero" type="button">Heroes (15)</button>
+        <button class="faction-btn" data-faction="villain" type="button">Villains (15)</button>
+      </div>
       <div class="browse-stage">
         <button id="prevBtn" class="nav-arrow" aria-label="Previous villain" title="Previous (Left Arrow)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1593,6 +2008,8 @@
             <!-- FRONT -->
             <div class="card-face card-front">
               <img id="frontPortrait" class="portrait-img" alt="" />
+              <video id="frontVideo" class="portrait-video" muted loop playsinline></video>
+              <div id="frontAura" class="intro-aura"></div>
               <div class="front-gradient"></div>
               <div class="bevel-frame"></div>
               <div class="card-sheen"></div>
@@ -1601,7 +2018,7 @@
 
               <div class="front-top">
                 <div id="frontEraBadge" class="era-tag"></div>
-                <div id="frontNum" class="card-num">01 / 15</div>
+                <div style="display:flex;align-items:center;gap:6px;"><span id="frontFaction" class="faction-pill villain">VILLAIN</span><div id="frontNum" class="card-num">01 / 30</div></div>
               </div>
 
               <div class="front-bottom">
@@ -1709,6 +2126,7 @@
               <div class="vs-vs">VS</div>
               <button id="vsSwapBtn" class="vs-tool-btn" type="button" title="Swap fighters">⇄ Swap</button>
               <button id="vsRandomBtn" class="vs-tool-btn" type="button" title="Random matchup">⚄ Random</button>
+              <button id="vsHvVBtn" class="vs-tool-btn" type="button" title="Hero vs Villain matchup">⚡ Hero vs Villain</button>
             </div>
             <div class="vs-pick b" id="vsPickB">
               <img id="vsThumbB" class="vs-pick-thumb" alt="" />
@@ -1729,10 +2147,13 @@
         </div>
 
         <div class="vs-panel vs-arena" id="vsArena">
+          <div id="vsVfxLayer" class="vs-vfx-layer" aria-hidden="true"></div>
           <div class="vs-fighters">
             <div class="vs-fighter a" id="vsFighterA">
               <div class="vs-portrait-frame" id="vsFrameA">
                 <img id="vsPortraitA" alt="" />
+                <video id="vsVideoA" class="portrait-video" muted loop playsinline></video>
+                <div id="vsAuraA" class="intro-aura"></div>
                 <span class="fcorner a1"></span><span class="fcorner a2"></span>
                 <span class="vs-fighter-tag">FIGHTER A</span>
                 <div class="vs-flash"></div>
@@ -1756,6 +2177,8 @@
             <div class="vs-fighter b" id="vsFighterB">
               <div class="vs-portrait-frame" id="vsFrameB">
                 <img id="vsPortraitB" alt="" />
+                <video id="vsVideoB" class="portrait-video" muted loop playsinline></video>
+                <div id="vsAuraB" class="intro-aura"></div>
                 <span class="fcorner a1"></span><span class="fcorner a2"></span>
                 <span class="vs-fighter-tag">FIGHTER B</span>
                 <div class="vs-flash"></div>
@@ -2131,7 +2554,16 @@
     crossfadeBackdrop(portraitUrl);
 
     const numStr = `${String(v.order).padStart(2, '0')} / ${roster.villains.length}`;
-    $('frontPortrait').src = portraitUrl;
+    bindPortraitImg($('frontPortrait'), v);
+    bindLiveVideo($('frontVideo'), v);
+    triggerIntroAnimation($('frontPortrait'), $('frontAura'), v);
+    const isHero = v.faction === 'hero';
+    document.body.classList.toggle('theme-hero', isHero);
+    const hudL = document.querySelector('.hud-side.l');
+    const hudR = document.querySelector('.hud-side.r');
+    if (hudL) hudL.textContent = isHero ? 'AVENGERS VANGUARD // ONLINE' : 'TARGET LOCK // ACTIVE';
+    if (hudR) hudR.textContent = isHero ? 'HERO DOSSIER // VERIFIED' : 'SCANNING // DOSSIER';
+    if ($('frontFaction')) { $('frontFaction').textContent = isHero ? 'HERO' : 'VILLAIN'; $('frontFaction').className = 'faction-pill ' + (v.faction || 'villain'); }
     $('frontPortrait').alt = `${v.name} — ${v.alias}`;
     $('frontEraBadge').textContent = era.name;
     $('frontNum').textContent = numStr;
@@ -2342,8 +2774,8 @@
   function initCompare() {
     const selA = $('cmpA');
     const selB = $('cmpB');
-    const opts = roster.villains.map((v, i) =>
-      `<option value="${i}">#${String(v.order).padStart(2, '0')} ${v.name} (${v.alias})</option>`
+    const opts = allCharacters.map((v, i) =>
+      `<option value="${i}">[${v.faction === 'hero' ? 'HERO' : 'VILLAIN'}] #${String(v.order).padStart(2, '0')} ${v.name}</option>`
     ).join('');
     selA.innerHTML = opts;
     selB.innerHTML = opts;
@@ -2355,8 +2787,8 @@
   }
 
   function renderCompare() {
-    const a = roster.villains[parseInt($('cmpA').value, 10) || 0];
-    const b = roster.villains[parseInt($('cmpB').value, 10) || 1];
+    const a = allCharacters[parseInt($('cmpA').value, 10) || 0];
+    const b = allCharacters[parseInt($('cmpB').value, 10) || 1];
     const totA = totalPower(a.powerGrid);
     const totB = totalPower(b.powerGrid);
     const winA = {};
@@ -2499,18 +2931,292 @@
   }
 
   /* ---------- BOOT ---------- */
-  async function boot() {
-    const res = await fetch('roster.json');
-    roster = await res.json();
-    roster.eras.forEach(e => {
-      eraMap.set(e.id, e);
-      eraVillains.set(e.id, []);
-    });
+  let allCharacters = [];
+  let currentFaction = 'all';
+  let videoManifest = new Set();
+
+  const VFX_COLORS = {
+    'cosmic-nebula': '#8B5CF6', 'golden-judgment': '#FACC15', 'odinforce-spear': '#F59E0B',
+    'vishanti-mandala': '#FBBF24', 'olympian-shockwave': '#F97316', 'bifrost-lightning': '#38BDF8',
+    'vibranium-ricochet': '#60A5FA', 'gamma-thunderclap': '#22C55E', 'crimson-bands': '#EF4444',
+    'phoenix-flare': '#FB923C', 'chaos-hex': '#EC4899', 'power-cosmic-beam': '#E2E8F0',
+    'pocket-nova': '#38BDF8', 'soul-quantum-burst': '#FACC15', 'solar-corona': '#FDE047',
+    'first-firmament': '#8B5CF6', 'knull': '#DC2626', 'galactus': '#C084FC', 'chthon': '#EF4444',
+    'arishem': '#F59E0B', 'apocalypse': '#38BDF8', 'loki': '#10B981', 'red-skull': '#EF4444',
+    'magneto': '#A855F7', 'doctor-doom': '#10B981', 'green-goblin': '#F97316', 'ultron': '#EF4444',
+    'thanos': '#A855F7', 'venom': '#94A3B8', 'kang': '#22D3EE'
+  };
+  const DEFENSE_LABELS = {
+    'reality-phase': 'REALITY PHASE', 'multiversal-nullify': 'COSMIC NULLIFY',
+    'asgardian-ward': 'ODINFORCE WARD', 'eldritch-shield': 'ELDRITCH SHIELD',
+    'adamantine-brace': 'OLYMPIAN BRACE', 'mjolnir-deflect': 'MJOLNIR DEFLECT',
+    'shield-absorb': 'VIBRANIUM ABSORB', 'rage-tank': 'GAMMA RAGE TANK',
+    'mirror-dimension': 'MIRROR DIMENSION', 'tk-barrier': 'PHOENIX TK BARRIER',
+    'probability-warp': 'PROBABILITY WARP', 'chrome-phase': 'COSMIC PHASE',
+    'reality-rewrite': 'REALITY REWRITE', 'karmic-barrier': 'SOUL GEM BARRIER',
+    'golden-brace': 'SOLAR GUARD',
+    'doctor-doom': 'MYSTIC FORCEFIELD', 'magneto': 'MAGNETIC BARRIER', 'thanos': 'TITAN GUARD',
+    'ultron': 'ADAMANTIUM SHELL', 'kang': 'CHRONAL SHIELD', 'galactus': 'COSMIC BARRIER',
+    'knull': 'ABYSSAL PARRY', 'loki': 'ILLUSION DECOY', 'venom': 'SYMBIOTE ABSORB'
+  };
+
+  function getVfxColor(c) {
+    return VFX_COLORS[c.signatureVfx] || VFX_COLORS[c.id] || '#3FE0FF';
+  }
+  function getDefenseLabel(c) {
+    return DEFENSE_LABELS[c.defenseReaction] || DEFENSE_LABELS[c.id] || 'ENERGY DEFLECT';
+  }
+  function makeFallbackPortrait(c) {
+    const col = getVfxColor(c);
+    const tag = c.faction === 'hero' ? 'HERO DOSSIER' : 'VILLAIN DOSSIER';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 1080"><defs><radialGradient id="g" cx="50%" cy="38%" r="60%"><stop offset="0%" stop-color="${col}" stop-opacity="0.45"/><stop offset="100%" stop-color="#090B12"/></radialGradient></defs><rect width="810" height="1080" fill="url(#g)"/><text x="405" y="470" text-anchor="middle" font-family="serif" font-size="44" font-weight="bold" fill="#FFFFFF" letter-spacing="4">${c.name.toUpperCase()}</text><text x="405" y="530" text-anchor="middle" font-family="monospace" font-size="22" fill="${col}" letter-spacing="6">${tag}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function bindPortraitImg(imgEl, c) {
+    imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = makeFallbackPortrait(c); };
+    imgEl.src = `assets/portraits/${c.id}.webp`;
+  }
+  function bindLiveVideo(vidEl, c) {
+    if (!vidEl) return;
+    if (videoManifest.has(c.id)) {
+      const src = `assets/videos/${c.id}.mp4`;
+      if (vidEl.dataset.src !== src) {
+        vidEl.classList.remove('ready');
+        vidEl.dataset.src = src;
+        vidEl.src = src;
+        vidEl.oncanplay = () => vidEl.classList.add('ready');
+        vidEl.play().catch(() => {});
+      }
+    } else {
+      vidEl.classList.remove('ready');
+      vidEl.removeAttribute('src');
+      vidEl.dataset.src = '';
+    }
+  }
+  function triggerIntroAnimation(imgEl, auraEl, c) {
+    if (imgEl) {
+      imgEl.classList.remove('intro-alive');
+      void imgEl.offsetWidth;
+      imgEl.classList.add('intro-alive');
+    }
+    if (auraEl) {
+      auraEl.style.setProperty('--vfx-color', getVfxColor(c));
+      auraEl.classList.remove('fire');
+      void auraEl.offsetWidth;
+      auraEl.classList.add('fire');
+    }
+  }
+
+  function rebuildFilteredDeck(faction = 'all', keepId = null) {
+    currentFaction = faction;
+    const filtered = faction === 'all' ? allCharacters : allCharacters.filter(c => c.faction === faction);
+    roster.villains = filtered;
+    roster.eras.forEach(e => eraVillains.set(e.id, []));
     roster.villains.forEach(v => {
       const list = eraVillains.get(v.eraId);
       if (list) list.push(v);
     });
+    if (keepId) {
+      const idx = roster.villains.findIndex(v => v.id === keepId);
+      currentIndex = idx >= 0 ? idx : 0;
+    } else {
+      currentIndex = 0;
+    }
+    document.querySelectorAll('.faction-btn').forEach(b => b.classList.toggle('active', b.dataset.faction === faction));
+    if ($('totalDeckCount')) $('totalDeckCount').textContent = allCharacters.length;
+    setFlip(false);
+    renderCurrentCard(false);
+  }
+
+  async function boot() {
+    const [vRes, hRes, vidRes] = await Promise.all([
+      fetch('roster.json'),
+      fetch('heroes-roster.json').catch(() => null),
+      fetch('assets/videos/manifest.json').catch(() => null)
+    ]);
+    roster = await vRes.json();
+    const villains = (roster.villains || []).map(v => ({ ...v, faction: 'villain' }));
+    let heroes = [];
+    if (hRes && hRes.ok) {
+      const hData = await hRes.json();
+      heroes = (hData.heroes || []).map(h => ({ ...h, faction: 'hero' }));
+    }
+    let introVideoSrc = null;
+    if (vidRes && vidRes.ok) {
+      const vm = await vidRes.json();
+      (vm.videos || []).forEach(id => videoManifest.add(id));
+      if (vm.intro) introVideoSrc = vm.intro;
+    }
+
+    let introScoreAudio = null;
+    let introScoreNodes = [];
+
+    function stopIntroScore() {
+      if (introScoreAudio) { try { introScoreAudio.pause(); introScoreAudio.currentTime = 0; } catch {} }
+      introScoreNodes.forEach(n => { try { n.stop(); } catch {} });
+      introScoreNodes = [];
+    }
+
+    function playDramaticIntroScore() {
+      stopIntroScore();
+      // If Remi adds an ElevenLabs/custom score at assets/audio/intro-score.mp3, play it; otherwise play built-in cinematic orchestral brass synth!
+      const playSynth = () => {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.001, ctx.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.32, ctx.currentTime + 1.1);
+          master.gain.setValueAtTime(0.32, ctx.currentTime + 5.6);
+          master.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 7.4);
+          master.connect(ctx.destination);
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(320, ctx.currentTime);
+          lp.frequency.exponentialRampToValueAtTime(1650, ctx.currentTime + 4.4);
+          lp.frequency.exponentialRampToValueAtTime(480, ctx.currentTime + 7.2);
+          lp.connect(master);
+
+          // Dramatic brass swell: D1 sub + D2/A2/F3/D4 heroic-doom chord -> Bb -> C -> D5 impact
+          const chords = [
+            { t: 0.0, dur: 2.2, freqs: [36.71, 73.42, 110.0, 174.61, 293.66] },
+            { t: 2.0, dur: 2.0, freqs: [58.27, 116.54, 174.61, 233.08, 349.23] },
+            { t: 3.8, dur: 1.8, freqs: [65.41, 130.81, 196.0, 261.63, 392.0] },
+            { t: 5.4, dur: 2.1, freqs: [36.71, 73.42, 146.83, 220.0, 293.66, 440.0] }
+          ];
+          chords.forEach(ch => {
+            ch.freqs.forEach((f, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = idx < 2 ? 'sawtooth' : 'triangle';
+              osc.frequency.setValueAtTime(f, ctx.currentTime + ch.t);
+              osc.detune.setValueAtTime((idx % 2 === 0 ? -6 : 6), ctx.currentTime + ch.t);
+              g.gain.setValueAtTime(0.001, ctx.currentTime + ch.t);
+              g.gain.linearRampToValueAtTime(idx < 2 ? 0.14 : 0.08, ctx.currentTime + ch.t + 0.55);
+              g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + ch.t + ch.dur);
+              osc.connect(g); g.connect(lp);
+              osc.start(ctx.currentTime + ch.t);
+              osc.stop(ctx.currentTime + ch.t + ch.dur + 0.05);
+              introScoreNodes.push(osc);
+            });
+          });
+          // Cinematic sub-bass impact hits (opening strike + shield-star freeze-frame boom!)
+          [0.35, 2.1, 5.45].forEach(hitTime => {
+            const sub = ctx.createOscillator();
+            const sg = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(105, ctx.currentTime + hitTime);
+            sub.frequency.exponentialRampToValueAtTime(34, ctx.currentTime + hitTime + 0.9);
+            sg.gain.setValueAtTime(0.45, ctx.currentTime + hitTime);
+            sg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + hitTime + 1.15);
+            sub.connect(sg); sg.connect(master);
+            sub.start(ctx.currentTime + hitTime);
+            sub.stop(ctx.currentTime + hitTime + 1.2);
+            introScoreNodes.push(sub);
+          });
+        } catch {}
+      };
+
+      if (!introScoreAudio) {
+        introScoreAudio = new Audio('assets/audio/intro-score.mp3');
+        introScoreAudio.volume = 0.65;
+      }
+      introScoreAudio.currentTime = 0;
+      introScoreAudio.play().catch(() => playSynth());
+    }
+
+    function closeIntroCutscene() {
+      const ov = $('introCutscene');
+      const vid = $('introCutsceneVideo');
+      stopIntroScore();
+      if (!ov) return;
+      ov.classList.remove('open');
+      if (vid) { try { vid.pause(); } catch {} }
+    }
+    function playIntroCutscene(force = false) {
+      if (!introVideoSrc) return;
+      const ov = $('introCutscene');
+      const vid = $('introCutsceneVideo');
+      const muteBtn = $('introMuteBtn');
+      if (!ov || !vid) return;
+      vid.src = introVideoSrc;
+      vid.currentTime = 0;
+      vid.muted = true; // Keep video track muted so intro-score.mp3 never double-plays if muxed
+      let scoreActive = !!force;
+      if (muteBtn) muteBtn.textContent = scoreActive ? '🔊 Score Playing' : '🔇 Tap for Dramatic Score';
+      ov.classList.add('open');
+      if (scoreActive) playDramaticIntroScore();
+      ov.onclick = (e) => {
+        if (e.target.closest('button')) return;
+        if (!scoreActive) {
+          scoreActive = true;
+          if (muteBtn) muteBtn.textContent = '🔊 Score Playing';
+          playDramaticIntroScore();
+        }
+      };
+      vid.onended = () => {
+        const titleEl = document.querySelector('.intro-cutscene-title');
+        if (titleEl) { titleEl.style.transition = 'transform 0.8s cubic-bezier(0.22,1,0.36,1), opacity 0.6s ease'; titleEl.style.transform = 'scale(1.04)'; }
+        setTimeout(() => closeIntroCutscene(), 1150);
+      };
+      vid.onerror = () => closeIntroCutscene();
+      vid.play().catch(() => {
+        vid.muted = true;
+        if (muteBtn) muteBtn.textContent = '🔇 Tap for Dramatic Score';
+        vid.play().catch(() => closeIntroCutscene());
+      });
+    }
+    if (introVideoSrc) {
+      if ($('replayIntroBtn')) {
+        $('replayIntroBtn').style.display = '';
+        $('replayIntroBtn').addEventListener('click', () => { unlockAudio(); stopAllVoice(); playIntroCutscene(true); });
+      }
+      if ($('introSkipBtn')) $('introSkipBtn').addEventListener('click', () => { unlockAudio(); closeIntroCutscene(); });
+      if ($('introMuteBtn')) {
+        $('introMuteBtn').addEventListener('click', () => {
+          const playing = $('introMuteBtn').textContent.includes('Playing');
+          if (!playing) {
+            $('introMuteBtn').textContent = '🔊 Score Playing';
+            playDramaticIntroScore();
+          } else {
+            $('introMuteBtn').textContent = '🔇 Tap for Dramatic Score';
+            stopIntroScore();
+          }
+        });
+      }
+      playIntroCutscene(false);
+    }
+
+    roster.eras.forEach(e => {
+      eraMap.set(e.id, e);
+      eraVillains.set(e.id, []);
+    });
+    // Interleave chronologically by era order (Heroes + Villains together!)
+    const eraIdx = new Map(roster.eras.map((e, i) => [e.id, i]));
+    allCharacters = [...villains, ...heroes].sort((a, b) => {
+      const ea = eraIdx.get(a.eraId) ?? 99;
+      const eb = eraIdx.get(b.eraId) ?? 99;
+      if (ea !== eb) return ea - eb;
+      return (a.order || 0) - (b.order || 0) || (a.faction === 'hero' ? -1 : 1);
+    });
+    roster.villains = allCharacters;
+    roster.villains.forEach(v => {
+      const list = eraVillains.get(v.eraId);
+      if (list) list.push(v);
+    });
+
     $('studiedCount').textContent = studied.size;
+    if ($('totalDeckCount')) $('totalDeckCount').textContent = allCharacters.length;
+
+    document.querySelectorAll('.faction-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        stopAllVoice();
+        rebuildFilteredDeck(btn.dataset.faction);
+      });
+    });
+
     wireEvents();
     initCompare();
     initVersus();
@@ -2633,6 +3339,81 @@
       { name: 'Time-Chair Displacement', type: 'tech' },
       { name: '40th-Century Energy Lance', type: 'energy' },
       { name: 'Chronal Paradox Strike', type: 'tech', finisher: true }
+    ],
+    'eternity': [
+      { name: 'Multiversal Singularity', type: 'energy' },
+      { name: 'Temporal Collapse', type: 'mystic' },
+      { name: 'Embodiment of Creation', type: 'energy', finisher: true }
+    ],
+    'living-tribunal': [
+      { name: 'Staff of Polar Power', type: 'mystic' },
+      { name: 'Cosmic Balance Decree', type: 'energy' },
+      { name: 'Multiversal Final Judgment', type: 'energy', finisher: true }
+    ],
+    'odin': [
+      { name: 'Gungnir Spear Strike', type: 'physical' },
+      { name: 'Odinforce Tempest', type: 'energy' },
+      { name: 'All-Father Galaxy Shatter', type: 'energy', finisher: true }
+    ],
+    'agamotto': [
+      { name: 'Eye of Agamotto Truth Ray', type: 'mystic' },
+      { name: 'Vishanti Mandala Bind', type: 'mystic' },
+      { name: 'First Sorcerer Supreme Seal', type: 'mystic', finisher: true }
+    ],
+    'hercules': [
+      { name: 'Golden Mace Smash', type: 'physical' },
+      { name: 'Olympian Shockwave', type: 'physical' },
+      { name: 'Twelve Labors Rampage', type: 'physical', finisher: true }
+    ],
+    'thor': [
+      { name: 'Mjolnir Lightning Strike', type: 'energy' },
+      { name: 'Bifrost Stormbreaker Charge', type: 'physical' },
+      { name: 'Godblast of Asgard', type: 'energy', finisher: true }
+    ],
+    'captain-america': [
+      { name: 'Vibranium Shield Ricochet', type: 'physical' },
+      { name: 'Tactical Super-Soldier Combo', type: 'physical' },
+      { name: 'Shield Slam Counter', type: 'physical', finisher: true }
+    ],
+    'hulk': [
+      { name: 'Gamma Thunderclap', type: 'physical' },
+      { name: 'Worldbreaker Tremor', type: 'physical' },
+      { name: 'Unstoppable Gamma Smash', type: 'physical', finisher: true }
+    ],
+    'doctor-strange': [
+      { name: 'Crimson Bands of Cyttorak', type: 'mystic' },
+      { name: 'Bolts of Balthakk', type: 'mystic' },
+      { name: 'Mirror Dimension Shatter', type: 'mystic', finisher: true }
+    ],
+    'jean-grey': [
+      { name: 'Omega Telekinetic Crush', type: 'energy' },
+      { name: 'Psychic Lance', type: 'mystic' },
+      { name: 'White Phoenix Solar Flare', type: 'energy', finisher: true }
+    ],
+    'scarlet-witch': [
+      { name: 'Chaos Magic Hex Bolt', type: 'mystic' },
+      { name: 'Probability Hex Storm', type: 'mystic' },
+      { name: 'Reality Rewrite Wave', type: 'mystic', finisher: true }
+    ],
+    'silver-surfer': [
+      { name: 'Power Cosmic Surge', type: 'energy' },
+      { name: 'Hyperspace Board Blitz', type: 'physical' },
+      { name: 'Supernova Cosmic Beam', type: 'energy', finisher: true }
+    ],
+    'franklin-richards': [
+      { name: 'Psionic Energy Pulse', type: 'energy' },
+      { name: 'Sub-Atomic Transmutation', type: 'mystic' },
+      { name: 'Pocket Universe Nova', type: 'energy', finisher: true }
+    ],
+    'adam-warlock': [
+      { name: 'Quantum Magic Blast', type: 'energy' },
+      { name: 'Karmic Staff Strike', type: 'mystic' },
+      { name: 'Soul Gem Singularity', type: 'mystic', finisher: true }
+    ],
+    'sentry': [
+      { name: 'Million Exploding Suns', type: 'energy' },
+      { name: 'Supersonic Golden Blitz', type: 'physical' },
+      { name: 'Solar Corona Detonation', type: 'energy', finisher: true }
     ]
   };
   const MOVE_VERBS = {
@@ -2642,7 +3423,7 @@
     mystic: ['invokes', 'casts', 'weaves', 'summons']
   };
 
-  let vsA = 'doctor-doom';
+  let vsA = 'thor';
   let vsB = 'thanos';
   let vsSpeed = 1;
   let vsRunning = false;
@@ -2651,7 +3432,7 @@
   let vsCurrentAudio = null;
   let versusAudioPlaying = false;
 
-  const vsVillain = id => roster.villains.find(v => v.id === id) || roster.villains[0];
+  const vsVillain = id => allCharacters.find(v => v.id === id) || roster.villains[0];
   const vsSide = id => (id === 'a' ? 'A' : 'B');
   const rnd = (a, b) => a + Math.random() * (b - a);
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -2664,15 +3445,42 @@
   }
   function vsMaxHp(v) { return Math.round(100 + pg(v, 'durability') * 12 + pg(v, 'strength') * 4); }
   function vsOdds(a, b) {
-    const pa = vsPower(a), pb = vsPower(b);
-    const oa = 1 / (1 + Math.exp(-(pa - pb) * 0.42));
-    return Math.max(3, Math.min(97, Math.round(oa * 100)));
+    // Calibrated fast Monte Carlo matching the live combat engine (offense, mitigation, block, dodge, crit)
+    let winsA = 0;
+    const trials = 220;
+    for (let t = 0; t < trials; t++) {
+      let hpA = vsMaxHp(a), maxA = hpA, hpB = vsMaxHp(b), maxB = hpB;
+      const firstA = (pg(a, 'speed') + pg(a, 'intelligence') * 0.5 + Math.random() * 2) >= (pg(b, 'speed') + pg(b, 'intelligence') * 0.5 + Math.random() * 2);
+      const seq = firstA ? [0, 1] : [1, 0];
+      for (let r = 1; r <= 6 && hpA > 0 && hpB > 0; r++) {
+        for (const s of seq) {
+          const atk = s === 0 ? a : b, def = s === 0 ? b : a;
+          const off = Math.max(pg(atk, 'strength'), pg(atk, 'energy'), pg(atk, 'intelligence')) * 0.65 + pg(atk, 'fighting') * 0.35;
+          const dodge = Math.max(0.03, Math.min(0.18, 0.08 + (pg(def, 'speed') - pg(atk, 'speed')) * 0.02));
+          if (Math.random() < dodge) continue;
+          const blockChance = Math.max(0.12, Math.min(0.32, 0.14 + (pg(def, 'fighting') + pg(def, 'durability') - 8) * 0.022));
+          const blocked = Math.random() < blockChance;
+          const crit = !blocked && Math.random() < (0.1 + pg(atk, 'intelligence') * 0.015);
+          const mit = 1 - pg(def, 'durability') * 0.045;
+          let d = (9 + off * 2.6) * mit * (0.85 + Math.random() * 0.3) * (crit ? 1.65 : 1) * (blocked ? 0.45 : 1);
+          if (s === 0) hpB = Math.max(0, hpB - d); else hpA = Math.max(0, hpA - d);
+          if (hpA <= 0 || hpB <= 0) break;
+        }
+      }
+      if (hpA / maxA > hpB / maxB) winsA++;
+      else if (hpA / maxA === hpB / maxB && vsPower(a) >= vsPower(b)) winsA++;
+    }
+    return Math.max(3, Math.min(97, Math.round((winsA / trials) * 100)));
   }
 
   function initVersus() {
-    const opts = roster.villains.map(v =>
-      `<option value="${v.id}">#${String(v.order).padStart(2, '0')} ${v.name}</option>`
+    const heroOpts = allCharacters.filter(c => c.faction === 'hero').map(v =>
+      `<option value="${v.id}">[HERO] #${String(v.order).padStart(2, '0')} ${v.name}</option>`
     ).join('');
+    const villainOpts = allCharacters.filter(c => c.faction !== 'hero').map(v =>
+      `<option value="${v.id}">[VILLAIN] #${String(v.order).padStart(2, '0')} ${v.name}</option>`
+    ).join('');
+    const opts = `<optgroup label="TOP 15 HEROES">${heroOpts}</optgroup><optgroup label="TOP 15 VILLAINS">${villainOpts}</optgroup>`;
     $('vsSelA').innerHTML = opts;
     $('vsSelB').innerHTML = opts;
     $('vsSelA').value = vsA;
@@ -2687,7 +3495,7 @@
     });
     $('vsRandomBtn').addEventListener('click', () => {
       unlockAudio();
-      const ids = roster.villains.map(v => v.id);
+      const ids = allCharacters.map(v => v.id);
       let a = pick(ids), b = pick(ids);
       let guard = 0;
       while ((a === b || (a === vsA && b === vsB)) && guard++ < 50) { a = pick(ids); b = pick(ids); }
@@ -2696,6 +3504,19 @@
       $('vsSelA').value = vsA; $('vsSelB').value = vsB;
       resetVersusView();
     });
+        if ($('vsHvVBtn')) {
+      $('vsHvVBtn').addEventListener('click', () => {
+        unlockAudio();
+        const hs = allCharacters.filter(c => c.faction === 'hero');
+        const vs = allCharacters.filter(c => c.faction !== 'hero');
+        if (hs.length && vs.length) {
+          vsA = pick(hs).id;
+          vsB = pick(vs).id;
+          $('vsSelA').value = vsA; $('vsSelB').value = vsB;
+          resetVersusView();
+        }
+      });
+    }
     $('vsRunBtn').addEventListener('click', () => { unlockAudio(); runVersus(); });
     document.querySelectorAll('.vs-speed button').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2733,10 +3554,17 @@
     const a = vsVillain(vsA), b = vsVillain(vsB);
     const ea = eraMap.get(a.eraId), eb = eraMap.get(b.eraId);
     [['A', a, ea, 'vsPickA'], ['B', b, eb, 'vsPickB']].forEach(([S, v, era, pickId]) => {
-      $(`vsThumb${S}`).src = `assets/portraits/${v.id}.webp`;
+      bindPortraitImg($(`vsThumb${S}`), v);
       $(`vsThumb${S}`).alt = v.name;
       $(pickId).style.setProperty('--pick-accent', era.palette.accent);
-      $(`vsPortrait${S}`).src = `assets/portraits/${v.id}.webp`;
+      bindPortraitImg($(`vsPortrait${S}`), v);
+      bindLiveVideo($(`vsVideo${S}`), v);
+      const heroSide = v.faction === 'hero';
+      $(`vsFighter${S}`).classList.toggle('is-hero', heroSide);
+      $(`vsFighter${S}`).classList.toggle('is-villain', !heroSide);
+      $(`vsPick${S}`).classList.toggle('is-hero', heroSide);
+      const tagEl = $(`vsFrame${S}`).querySelector('.vs-fighter-tag');
+      if (tagEl) tagEl.textContent = heroSide ? `FIGHTER ${S} // HERO` : `FIGHTER ${S} // VILLAIN`;
       $(`vsPortrait${S}`).alt = `${v.name} — ${v.alias}`;
       $(`vsFrame${S}`).style.setProperty('--f-accent', era.palette.accent);
       $(`vsFrame${S}`).classList.remove('hit', 'crit', 'ko', 'victor');
@@ -2836,6 +3664,34 @@
     setTimeout(() => el.remove(), 1200 / vsSpeed + 200);
   }
 
+  function spawnVsBeam(fromSide, attacker, moveType) {
+    const layer = $('vsVfxLayer');
+    if (!layer) return;
+    const beam = document.createElement('div');
+    beam.className = `vfx-beam from-${fromSide} ${moveType === 'physical' ? 'slash' : ''}`;
+    beam.style.setProperty('--beam-c', getVfxColor(attacker));
+    layer.appendChild(beam);
+    setTimeout(() => beam.remove(), 520);
+  }
+  function spawnVsImpact(defS, color) {
+    const frame = $(`vsFrame${defS}`);
+    if (!frame) return;
+    const imp = document.createElement('div');
+    imp.className = 'vfx-impact';
+    imp.style.setProperty('--beam-c', color);
+    frame.appendChild(imp);
+    setTimeout(() => imp.remove(), 560);
+  }
+  function spawnVsShield(defS, color) {
+    const frame = $(`vsFrame${defS}`);
+    if (!frame) return;
+    const sh = document.createElement('div');
+    sh.className = 'vfx-shield';
+    sh.style.setProperty('--shield-c', color);
+    frame.appendChild(sh);
+    setTimeout(() => sh.remove(), 720);
+  }
+
   function vsAnimate(el, cls, ms) {
     el.classList.remove(cls);
     void el.offsetWidth;
@@ -2864,9 +3720,11 @@
     $('vsHeadStatus').textContent = 'INTRO · ELEVENLABS VOICE STINGERS';
     activePlayKind = 'versus';
     vsLog('a', `<span class="who">FIGHTER A</span> ${A.name} enters the arena — "${A.alias}".`);
+    triggerIntroAnimation($('vsPortraitA'), $('vsAuraA'), A);
     await playVersusStinger(A, token);
     if (token !== vsToken) return;
     vsLog('b', `<span class="who">FIGHTER B</span> ${B.name} enters the arena — "${B.alias}".`);
+    triggerIntroAnimation($('vsPortraitB'), $('vsAuraB'), B);
     await playVersusStinger(B, token);
     if (token !== vsToken) return;
     if (activePlayKind === 'versus') activePlayKind = null;
@@ -2899,6 +3757,7 @@
         // Lunge
         const atkEl = $(`vsFighter${atk.S}`);
         atkEl.classList.add(side === 'a' ? 'lunge-r' : 'lunge-l');
+        spawnVsBeam(side, atk.v, move.type);
         if (!(await vsSleep(260, token))) return;
         atkEl.classList.remove('lunge-r', 'lunge-l');
 
@@ -2907,16 +3766,18 @@
         const verb = pick(MOVE_VERBS[move.type] || MOVE_VERBS.energy);
         if (Math.random() < dodgeChance) {
           vsLog(side, `<span class="who">${atk.v.name}</span> ${verb} <b>${move.name}</b> — <span class="who">${def.v.name}</span> evades!`);
+          vsAnimate($(`vsFrame${def.S}`), 'vs-evade', 500);
           vsFloatDamage(def.S, 'EVADED', 'miss');
           if (!(await vsSleep(650, token))) return;
           continue;
         }
 
+        const blockChance = Math.max(0.12, Math.min(0.32, 0.14 + (pg(def.v, 'fighting') + pg(def.v, 'durability') - 8) * 0.022));
+        const blocked = Math.random() < blockChance;
         const critChance = 0.1 + pg(atk.v, 'intelligence') * 0.015 + (move.finisher ? 0.12 : 0);
-        const crit = Math.random() < critChance;
+        const crit = !blocked && Math.random() < critChance;
         const mitigation = 1 - pg(def.v, 'durability') * 0.045;
-        let dmg = (9 + offense * 2.6) * mitigation * rnd(0.82, 1.18) * (move.finisher ? 1.3 : 1) * (crit ? 1.65 : 1);
-        // Keep early rounds from ending the fight before round 4
+        let dmg = (9 + offense * 2.6) * mitigation * rnd(0.82, 1.18) * (move.finisher ? 1.3 : 1) * (crit ? 1.65 : 1) * (blocked ? 0.45 : 1);
         if (round < 4) dmg = Math.min(dmg, def.hp - def.max * 0.12);
         dmg = Math.max(3, Math.round(dmg));
         def.hp = Math.max(0, def.hp - dmg);
@@ -2924,10 +3785,22 @@
         if (crit) atk.crits++;
         decisive[move.name + '|' + side] = (decisive[move.name + '|' + side] || 0) + dmg;
 
-        vsAnimate($(`vsFrame${def.S}`), crit ? 'crit' : 'hit', crit ? 600 : 420);
-        vsFloatDamage(def.S, `${crit ? '<small>CRITICAL</small>' : ''}-${dmg}`, crit ? 'crit' : '');
-        setHp(def.side, def.hp, def.max);
-        vsLog(side + (crit ? ' crit' : ''), `<span class="who">${atk.v.name}</span> ${verb} <b>${move.name}</b>${crit ? ' — CRITICAL HIT' : ''} on <span class="who">${def.v.name}</span> <span class="dmg">-${dmg} HP</span> (${Math.round(def.hp / def.max * 100)}% integrity)`);
+        if (blocked) {
+          const defLabel = getDefenseLabel(def.v);
+          spawnVsShield(def.S, getVfxColor(def.v));
+          vsAnimate($(`vsFrame${def.S}`), def.side === 'b' ? 'vs-recoil-r' : 'vs-recoil-l', 340);
+          vsFloatDamage(def.S, `<small>${defLabel}</small>-${dmg}`, 'deflect');
+          setHp(def.side, def.hp, def.max);
+          vsLog(side, `<span class="who">${atk.v.name}</span> ${verb} <b>${move.name}</b> — <span class="who">${def.v.name}</span> reacts with <b>${defLabel}</b>! <span class="dmg">-${dmg} HP</span> (${Math.round(def.hp / def.max * 100)}% integrity)`);
+        } else {
+          spawnVsImpact(def.S, getVfxColor(atk.v));
+          vsAnimate($(`vsFrame${def.S}`), crit ? 'crit' : 'hit', crit ? 600 : 420);
+          vsAnimate($(`vsFighter${def.S}`), def.side === 'b' ? 'vs-recoil-r' : 'vs-recoil-l', 460);
+          if (crit || move.finisher) vsAnimate($('vsArena'), 'vs-arena-shake', 420);
+          vsFloatDamage(def.S, `${crit ? '<small>CRITICAL</small>' : ''}-${dmg}`, crit ? 'crit' : '');
+          setHp(def.side, def.hp, def.max);
+          vsLog(side + (crit ? ' crit' : ''), `<span class="who">${atk.v.name}</span> ${verb} <b>${move.name}</b>${crit ? ' — CRITICAL HIT' : ''} on <span class="who">${def.v.name}</span> <span class="dmg">-${dmg} HP</span> (${Math.round(def.hp / def.max * 100)}% integrity)`);
+        }
 
         if (!(await vsSleep(crit ? 950 : 780, token))) return;
         if (def.hp <= 0) { koSide = def.side; break; }
